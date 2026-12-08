@@ -1,14 +1,11 @@
 'use client';
 
+import { switchSiteLocale } from '@dimensiondev/campaign/i18n/switchSiteLocale';
 import { Locale } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { useRouter } from 'next/navigation.js';
 import { useLocale } from 'next-intl';
 import { memo } from 'react';
-
-import { NOTICE_LOCALE_COOKIE } from '#/app/firefly-is-back/locale.js';
-
-const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 // Language names are shown in their own script and intentionally not translated.
 const LOCALE_LABELS: Record<Locale, string> = {
@@ -25,7 +22,7 @@ export const LanguageSwitcher = memo(function LanguageSwitcher() {
     const router = useRouter();
 
     const switchLocale = (next: string) => {
-        document.cookie = `${NOTICE_LOCALE_COOKIE}=${next};path=/;max-age=${LOCALE_COOKIE_MAX_AGE};samesite=lax`;
+        switchSiteLocale(next);
         // The layout reads the cookie and sends the new messages.
         router.refresh();
     };

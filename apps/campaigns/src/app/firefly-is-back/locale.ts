@@ -1,9 +1,6 @@
 import { Locale } from '@dimensiondev/enums';
 import { resolveLanguageLocale } from '@dimensiondev/utils/resolveLanguageLocale';
 
-/** The language picked on this page. It does not change the language of firefly.social. */
-export const NOTICE_LOCALE_COOKIE = 'firefly-is-back-locale';
-
 /** The Firefly app's language, stored by `AppLanguageSync` because only the client can ask the app for it. */
 export const NOTICE_APP_LOCALE_COOKIE = 'firefly-is-back-app-locale';
 
