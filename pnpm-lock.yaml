@@ -6,179 +6,173 @@ importers:
   .:
     configDependencies: {}
     packageManagerDependencies:
-      '@pnpm/exe':
-        specifier: 12.6.0
-        version: 12.6.0
       pnpm:
-        specifier: 12.6.0
-        version: 12.6.0
+        specifier: 12.25.1
+        version: 12.25.1
 
 packages:
 
-  '@pnpm/exe.android-arm64@12.6.0':
-    resolution: {integrity: sha512-kviIHft9h02q+7N2In7tSL9T/HRUSGwYmU74YPtsWU5ee7vgqPyC0JT6RRX6miW+NxX1CvHgQxg69qq1qTLJYQ==}
+  '@pnpm/exe.android-arm64@12.25.1':
+    resolution: {integrity: sha512-QHXIyWMsuntq05xq9twYS6upQZS2TYeJIfmBWDFw1Xyi8XQxiaD06DSTWwZYjR38GwOP/dveeMC2jk2Y68IAAg==}
     cpu: [arm64]
     os: [android]
 
-  '@pnpm/exe.android-x64@12.6.0':
-    resolution: {integrity: sha512-CT8aJKLq2mtZFE71pr4E5Z2xHL8uGnRGr+NclDqsXlVF4SVcQ2QAs14mWi0C8gjT4hbmi+Q0lJRRIkMAWfjjng==}
+  '@pnpm/exe.android-x64@12.25.1':
+    resolution: {integrity: sha512-bOJZTzi5c0MrI8xn6qU+0QzYu3gHMUtwLxb8ZRzuk/by7u6XhGXpn+gfppw7BF3te+rxpqK/mSR2PXb40d/7kg==}
     cpu: [x64]
     os: [android]
 
-  '@pnpm/exe.darwin-arm64@12.6.0':
-    resolution: {integrity: sha512-rafpVkjzugKBMxSvGQd5wK1x5eOTkD/+lcJIFHeQhvd+BJ8kDisOOvwhQDrpGd4vd2Fx+hhW0P2Ptt638OlhFg==}
+  '@pnpm/exe.darwin-arm64@12.25.1':
+    resolution: {integrity: sha512-NXG2kaXA7ui3T7aznhAmG8AwWZ/BmKkxqT9DIIQJ0jU1jLKkRhGce1gbyJ+RAeGKx0HcRHAJbRi38lcHgpCteA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@pnpm/exe.darwin-x64@12.6.0':
-    resolution: {integrity: sha512-72Jpuv1m24gI8zUNcaylYpBWEhBzz1VPhnDIU2GYM2eRP+KsOqVLwV78i+JrihI39zY2NNXmaN4eAKX1inpaDQ==}
+  '@pnpm/exe.darwin-x64@12.25.1':
+    resolution: {integrity: sha512-cDnnUeocsg6ESvgjxTs9az5SUt9MEaINaMKGzAEqrfFMCRvaYgkC+0Ct7eYb/41i9WYPvd9DFv8H29LHECwcVA==}
     cpu: [x64]
     os: [darwin]
 
-  '@pnpm/exe.freebsd-x64@12.6.0':
-    resolution: {integrity: sha512-LON4QgNy1w/XF4uySZIyC/5hEB0oGdelXsY9tSKqstER+2j2X2oHz67skD11RRd/HWFRtMr64shQZ4I9ZoZ0zg==}
+  '@pnpm/exe.freebsd-x64@12.25.1':
+    resolution: {integrity: sha512-LEDM+BE5BdYEetfEHKSD9f5IhOWmMAHix9bMqhds6dn3cMICNQeJZQaoimwUDeVVAR8yMtvaDwRZGuWXOq5gJw==}
     cpu: [x64]
     os: [freebsd]
 
-  '@pnpm/exe.linux-arm64-musl@12.6.0':
-    resolution: {integrity: sha512-BdDpX+DeaMUc5x6WNcE6FkmFy36NwrBbBvwsZU737Zt3u1fTY+iKFPchjEQNCM4rT6q6xvF2oN3ZwExGsJCkxQ==}
+  '@pnpm/exe.linux-arm64-musl@12.25.1':
+    resolution: {integrity: sha512-LtURUp1sJoS0ENQtKLk+oTI7oSlcEDHl3SOxxS8AUD/FTmP1AM1htwYwxi+91J+MTinOYqcUFrgb1f87Zn1Vfw==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-arm64@12.6.0':
-    resolution: {integrity: sha512-8h2sNoIhHDpHDYqZZCh9PXr6krqW10btb0GHVGuw710muDHlFAHMtUG2ogmaHge6zJG1xgY4Y7mwX5g/LWvrYg==}
+  '@pnpm/exe.linux-arm64@12.25.1':
+    resolution: {integrity: sha512-55Ni6+zebnL2zdvKq23tZCEWbtPSMKeQ1MwJAwqDqS/VjD/Z6hT0BlJSTFvHKUgrWOBxnH501iTIyQgLVD+Cfw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-ppc64@12.6.0':
-    resolution: {integrity: sha512-ld6xgcEhFCFrsVsJhbmdmR714PnsEspO/Ij8w0/D7OSiz2hYGu3fZd5tKRxOI5m6H6Gl0/RRFAPncTHbsgXVjQ==}
+  '@pnpm/exe.linux-loong64@12.25.1':
+    resolution: {integrity: sha512-52Fzal3IdcqsJ1kChNZC00JoFcwA9tDem/qTuZxpeJcc0KTALXTI5U/LbVF1+OXBfn72ADjS0Hxewkng7Q1iBA==}
+    cpu: [loong64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-ppc64@12.25.1':
+    resolution: {integrity: sha512-x3b9VQyrmHi1IIejDGqZWrdmgbtTV/qgE3Sca0NVYmY6gT1cAvkKFq6tQvHJEgeEdny7hGKl+1sk6YkKRs1Sfg==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-riscv64@12.6.0':
-    resolution: {integrity: sha512-HIbImydoC3J8NFt+8MXfhTCf5rO6NjCMyinSAHac0VmV8uCHw+kbQkyAzxV84rzz9ZOzmBOnj0b1N461UIYGsw==}
+  '@pnpm/exe.linux-riscv64@12.25.1':
+    resolution: {integrity: sha512-lPQ5PjYog/N07VsOBEZr661GgZ7y39wQLRCviHcL4RfpMBpe4XeJKK3W7YKl9NJz6+5/nzMYYfTcvZPFLWuMvA==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-s390x@12.6.0':
-    resolution: {integrity: sha512-DjSqT7+BZ/lWcDHwNMuzsRVfyxUimh+D54Xw4tSWbdVVQhtWtNMUyI93LVnwCmsoEpar2gC3SFeAgywx37svKQ==}
+  '@pnpm/exe.linux-s390x@12.25.1':
+    resolution: {integrity: sha512-5kdJeOXns1O/PYqdR2Zk/0ci/0mCz1LhaJDIA6NiqNdgFxwCC6ufRTBiu9u4FB/F2MWBLPDtyHxwzpcbBFCP9Q==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-x64-musl@12.6.0':
-    resolution: {integrity: sha512-31lKeGPmRE6xfV6I3VjaEGVFRei14pl/zgoFDK4w+UkbJqOuNl2Ht3O1GuqNIg3Gl14qTEb4kZRAYFHXifDx9A==}
+  '@pnpm/exe.linux-x64-musl@12.25.1':
+    resolution: {integrity: sha512-GRsFj54bSmdhceZwrA+zReMfGJw6X6qpC4pJh6iLaUcy3p0fG7A7Zqr70AKmtzvW1Zm2VGkeeIzja6QSkN09Vw==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-x64@12.6.0':
-    resolution: {integrity: sha512-qFWBneHJAJ73W4whtbaFOL1M/7DBC6ILHXuxc7ZPtEhfPuT1zeZiGrmKHoMAfJA+mcm6xhOFljqVTUS+00Jabw==}
+  '@pnpm/exe.linux-x64@12.25.1':
+    resolution: {integrity: sha512-Db2T6CtSNO8hjG6FISkOaZ2PW/OpynoXcT+jWEh44xDgSBt68rgbjGIbzjXSKJ+vH2mkoUxaUZCcLLusBVqelw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.win32-arm64@12.6.0':
-    resolution: {integrity: sha512-OhfefXEEykZlslSUhR8PPRe6MVPV3Oink/dVfIecE5velpc7j80cZYsHlaDrtRDcm3TPwQHkaRW1SJ1efX9oFg==}
+  '@pnpm/exe.netbsd-x64@12.25.1':
+    resolution: {integrity: sha512-2hU5yNM/C8FT5eqbrNzB+0yGw/SS3oMJ1afk8pXEDsGU4vWdiiWxSqQ0kM8GHIvCDa/qRyw9ns98XWu5KZxxiA==}
+    cpu: [x64]
+    os: [netbsd]
+
+  '@pnpm/exe.win32-arm64@12.25.1':
+    resolution: {integrity: sha512-v7YduE+TgEid1AiIThVBmYBnF0dj6vtk3ymcCkcM5FvanAM8MXoZhSiQYayQruh8xDwTXf5n8Zgn1OOi8WtqDg==}
     cpu: [arm64]
     os: [win32]
 
-  '@pnpm/exe.win32-x64@12.6.0':
-    resolution: {integrity: sha512-L2tuyrD2+Imgxs3VK/ST/2L3xD6vDP0ktJQxM0TaGw7TbAQEMq+RMc8iK6Ew7Id579uzjJe8jSfJID2ZGsOHCA==}
+  '@pnpm/exe.win32-x64@12.25.1':
+    resolution: {integrity: sha512-cMfLsOE4zxSYBZYWyK1tr6BvCKVDyC81CnZg953t/6MEL592D8gk0eGdHQilEcd+yO+o6Ey1W9LLQdjl7pglsQ==}
     cpu: [x64]
     os: [win32]
 
-  '@pnpm/exe@12.6.0':
-    resolution: {integrity: sha512-CkNetlJZugjKp9vPvWqCm5ahORU6FfO46BlOqqSCKLJ+W6QcRgM0qmmPTvlgrXVvkAiH+9hE+mMp/wSaqcU5Aw==}
-    engines: {node: '>=18.*'}
-    hasBin: true
-
-  pnpm@12.6.0:
-    resolution: {integrity: sha512-PvaPlRyxEawgS0paFvCy3fDaVqluBBPoHYVdnwtV75JnFHCQKOHNAMQFwsX7e56OxNxGd3yAXQNzwvL/AP0g7A==}
-    engines: {node: '>=18.*'}
+  pnpm@12.25.1:
+    resolution: {integrity: sha512-psZ31wNNPXmvE28z2zPNbUEz1z+lZaBr1kqPCW0lN92HoI1o4Y/zd3cf9RwY4uwxvgO0RnDrGeJBiQ6uOu0Bag==}
+    engines: {node: '>=18'}
     hasBin: true
 
 snapshots:
 
-  '@pnpm/exe.android-arm64@12.6.0':
+  '@pnpm/exe.android-arm64@12.25.1':
     optional: true
 
-  '@pnpm/exe.android-x64@12.6.0':
+  '@pnpm/exe.android-x64@12.25.1':
     optional: true
 
-  '@pnpm/exe.darwin-arm64@12.6.0':
+  '@pnpm/exe.darwin-arm64@12.25.1':
     optional: true
 
-  '@pnpm/exe.darwin-x64@12.6.0':
+  '@pnpm/exe.darwin-x64@12.25.1':
     optional: true
 
-  '@pnpm/exe.freebsd-x64@12.6.0':
+  '@pnpm/exe.freebsd-x64@12.25.1':
     optional: true
 
-  '@pnpm/exe.linux-arm64-musl@12.6.0':
+  '@pnpm/exe.linux-arm64-musl@12.25.1':
     optional: true
 
-  '@pnpm/exe.linux-arm64@12.6.0':
+  '@pnpm/exe.linux-arm64@12.25.1':
     optional: true
 
-  '@pnpm/exe.linux-ppc64@12.6.0':
+  '@pnpm/exe.linux-loong64@12.25.1':
     optional: true
 
-  '@pnpm/exe.linux-riscv64@12.6.0':
+  '@pnpm/exe.linux-ppc64@12.25.1':
     optional: true
 
-  '@pnpm/exe.linux-s390x@12.6.0':
+  '@pnpm/exe.linux-riscv64@12.25.1':
     optional: true
 
-  '@pnpm/exe.linux-x64-musl@12.6.0':
+  '@pnpm/exe.linux-s390x@12.25.1':
     optional: true
 
-  '@pnpm/exe.linux-x64@12.6.0':
+  '@pnpm/exe.linux-x64-musl@12.25.1':
     optional: true
 
-  '@pnpm/exe.win32-arm64@12.6.0':
+  '@pnpm/exe.linux-x64@12.25.1':
     optional: true
 
-  '@pnpm/exe.win32-x64@12.6.0':
+  '@pnpm/exe.netbsd-x64@12.25.1':
     optional: true
 
-  '@pnpm/exe@12.6.0':
+  '@pnpm/exe.win32-arm64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.win32-x64@12.25.1':
+    optional: true
+
+  pnpm@12.25.1:
     optionalDependencies:
-      '@pnpm/exe.android-arm64': 12.6.0
-      '@pnpm/exe.android-x64': 12.6.0
-      '@pnpm/exe.darwin-arm64': 12.6.0
-      '@pnpm/exe.darwin-x64': 12.6.0
-      '@pnpm/exe.freebsd-x64': 12.6.0
-      '@pnpm/exe.linux-arm64': 12.6.0
-      '@pnpm/exe.linux-arm64-musl': 12.6.0
-      '@pnpm/exe.linux-ppc64': 12.6.0
-      '@pnpm/exe.linux-riscv64': 12.6.0
-      '@pnpm/exe.linux-s390x': 12.6.0
-      '@pnpm/exe.linux-x64': 12.6.0
-      '@pnpm/exe.linux-x64-musl': 12.6.0
-      '@pnpm/exe.win32-arm64': 12.6.0
-      '@pnpm/exe.win32-x64': 12.6.0
-
-  pnpm@12.6.0:
-    optionalDependencies:
-      '@pnpm/exe.android-arm64': 12.6.0
-      '@pnpm/exe.android-x64': 12.6.0
-      '@pnpm/exe.darwin-arm64': 12.6.0
-      '@pnpm/exe.darwin-x64': 12.6.0
-      '@pnpm/exe.freebsd-x64': 12.6.0
-      '@pnpm/exe.linux-arm64': 12.6.0
-      '@pnpm/exe.linux-arm64-musl': 12.6.0
-      '@pnpm/exe.linux-ppc64': 12.6.0
-      '@pnpm/exe.linux-riscv64': 12.6.0
-      '@pnpm/exe.linux-s390x': 12.6.0
-      '@pnpm/exe.linux-x64': 12.6.0
-      '@pnpm/exe.linux-x64-musl': 12.6.0
-      '@pnpm/exe.win32-arm64': 12.6.0
-      '@pnpm/exe.win32-x64': 12.6.0
+      '@pnpm/exe.android-arm64': 12.25.1
+      '@pnpm/exe.android-x64': 12.25.1
+      '@pnpm/exe.darwin-arm64': 12.25.1
+      '@pnpm/exe.darwin-x64': 12.25.1
+      '@pnpm/exe.freebsd-x64': 12.25.1
+      '@pnpm/exe.linux-arm64': 12.25.1
+      '@pnpm/exe.linux-arm64-musl': 12.25.1
+      '@pnpm/exe.linux-loong64': 12.25.1
+      '@pnpm/exe.linux-ppc64': 12.25.1
+      '@pnpm/exe.linux-riscv64': 12.25.1
+      '@pnpm/exe.linux-s390x': 12.25.1
+      '@pnpm/exe.linux-x64': 12.25.1
+      '@pnpm/exe.linux-x64-musl': 12.25.1
+      '@pnpm/exe.netbsd-x64': 12.25.1
+      '@pnpm/exe.win32-arm64': 12.25.1
+      '@pnpm/exe.win32-x64': 12.25.1
 
 ---
 lockfileVersion: '9.0'
@@ -419,6 +413,9 @@ importers:
 
   apps/campaigns:
     dependencies:
+      '@dimensiondev/auth':
+        specifier: workspace:^
+        version: link:../../packages/auth
       '@dimensiondev/campaign':
         specifier: workspace:^
         version: link:../../packages/campaign
@@ -431,6 +428,9 @@ importers:
       '@dimensiondev/envs':
         specifier: workspace:^
         version: link:../../packages/envs
+      '@dimensiondev/exception-tracker':
+        specifier: workspace:^
+        version: link:../../packages/exception-tracker
       '@dimensiondev/icons':
         specifier: workspace:^
         version: link:../../packages/icons
@@ -446,6 +446,9 @@ importers:
       '@next/third-parties':
         specifier: ^16.5.0
         version: 16.5.0(next@16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react@19.2.9)
+      '@radix-ui/react-dialog':
+        specifier: ^1.1.15
+        version: 1.1.23(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@tanstack/react-query':
         specifier: 5.85.9
         version: 5.85.9(react@19.2.9)
@@ -461,6 +464,9 @@ importers:
       react-dom:
         specifier: 19.2.9
         version: 19.2.9(react@19.2.9)
+      react-qr-code:
+        specifier: ^2.0.21
+        version: 2.2.0(react@19.2.9)
       react-use:
         specifier: ^17.6.0
         version: 17.6.1(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
@@ -838,176 +844,6 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@7.3.8(@types/node@22.19.21)(jiti@1.21.7)(lightningcss@1.33.0)(terser@5.48.0)(yaml@2.9.0))
 
-  apps/hotpot:
-    dependencies:
-      '@dimensiondev/auth':
-        specifier: workspace:^
-        version: link:../../packages/auth
-      '@dimensiondev/campaign':
-        specifier: workspace:^
-        version: link:../../packages/campaign
-      '@dimensiondev/constants':
-        specifier: workspace:^
-        version: link:../../packages/constants
-      '@dimensiondev/enums':
-        specifier: workspace:^
-        version: link:../../packages/enums
-      '@dimensiondev/envs':
-        specifier: workspace:^
-        version: link:../../packages/envs
-      '@dimensiondev/i18n':
-        specifier: workspace:^
-        version: link:../../packages/i18n
-      '@dimensiondev/icons':
-        specifier: workspace:^
-        version: link:../../packages/icons
-      '@dimensiondev/iframe-bridge':
-        specifier: workspace:^
-        version: link:../../packages/iframe-bridge
-      '@dimensiondev/native-bridge':
-        specifier: workspace:^
-        version: link:../../packages/native-bridge
-      '@dimensiondev/utils':
-        specifier: workspace:^
-        version: link:../../packages/utils
-      '@lingui/core':
-        specifier: 6.9.1
-        version: 6.9.1(@babel/core@7.29.7(supports-color@10.2.2))(babel-plugin-macros@3.1.0)
-      '@lingui/react':
-        specifier: 6.9.1
-        version: 6.9.1(@babel/core@7.29.7(supports-color@10.2.2))(babel-plugin-macros@3.1.0)(react@19.2.9)
-      jsqr:
-        specifier: ^1.4.0
-        version: 1.4.0
-      next:
-        specifier: 16.5.0
-        version: 16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
-      react:
-        specifier: 19.2.9
-        version: 19.2.9
-      react-dom:
-        specifier: 19.2.9
-        version: 19.2.9(react@19.2.9)
-      react-qr-code:
-        specifier: ^2.0.21
-        version: 2.2.0(react@19.2.9)
-    devDependencies:
-      '@dimensiondev/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@lingui/cli':
-        specifier: ^6.9.1
-        version: 6.9.1(babel-plugin-macros@3.1.0)(esbuild@0.28.2)(rolldown@1.2.9)(supports-color@10.2.2)
-      '@lingui/conf':
-        specifier: 6.9.1
-        version: 6.9.1
-      '@lingui/format-po-gettext':
-        specifier: ^6.9.1
-        version: 6.9.1
-      '@lingui/swc-plugin':
-        specifier: 6.7.1
-        version: 6.7.1(@lingui/core@6.9.1(@babel/core@7.29.7(supports-color@10.2.2))(babel-plugin-macros@3.1.0))
-      '@tailwindcss/postcss':
-        specifier: ^4
-        version: 4.3.5
-      '@types/react':
-        specifier: ^19.2.18
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: ^19.2.4
-        version: 19.2.4(@types/react@19.2.18)
-      tailwindcss:
-        specifier: ^4
-        version: 4.3.3
-      typescript:
-        specifier: npm:@typescript/typescript6@^6.0.0
-        version: '@typescript/typescript6@6.0.2'
-
-  apps/lol-worlds-2026:
-    dependencies:
-      '@dimensiondev/campaign':
-        specifier: workspace:^
-        version: link:../../packages/campaign
-      '@dimensiondev/constants':
-        specifier: workspace:^
-        version: link:../../packages/constants
-      '@dimensiondev/enums':
-        specifier: workspace:^
-        version: link:../../packages/enums
-      '@dimensiondev/envs':
-        specifier: workspace:^
-        version: link:../../packages/envs
-      '@dimensiondev/exception-tracker':
-        specifier: workspace:^
-        version: link:../../packages/exception-tracker
-      '@dimensiondev/iframe-bridge':
-        specifier: workspace:^
-        version: link:../../packages/iframe-bridge
-      '@dimensiondev/native-bridge':
-        specifier: workspace:^
-        version: link:../../packages/native-bridge
-      '@dimensiondev/utils':
-        specifier: workspace:^
-        version: link:../../packages/utils
-      '@next/third-parties':
-        specifier: ^16.5.0
-        version: 16.5.0(next@16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react@19.2.9)
-      '@radix-ui/react-dialog':
-        specifier: ^1.1.15
-        version: 1.1.23(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
-      '@radix-ui/react-popover':
-        specifier: ^1.1.16
-        version: 1.1.23(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
-      '@tanstack/react-query':
-        specifier: 5.85.9
-        version: 5.85.9(react@19.2.9)
-      next:
-        specifier: 16.5.0
-        version: 16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
-      next-intl:
-        specifier: ^4.12.0
-        version: 4.12.0(@swc/helpers@0.5.23)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(next@16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react@19.2.9)
-      react:
-        specifier: 19.2.9
-        version: 19.2.9
-      react-dom:
-        specifier: 19.2.9
-        version: 19.2.9(react@19.2.9)
-      react-use:
-        specifier: ^17.6.0
-        version: 17.6.1(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
-      sonner:
-        specifier: ^2.0.8
-        version: 2.0.8(@types/react@19.2.18)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
-    devDependencies:
-      '@dimensiondev/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@dimensiondev/telemetry-dictionary':
-        specifier: workspace:^
-        version: link:../../packages/telemetry-dictionary
-      '@svgr/webpack':
-        specifier: ^8.1.0
-        version: 8.1.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
-      '@tailwindcss/postcss':
-        specifier: ^4
-        version: 4.3.5
-      '@types/react':
-        specifier: ^19.2.18
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: ^19.2.4
-        version: 19.2.4(@types/react@19.2.18)
-      tailwindcss:
-        specifier: ^4
-        version: 4.3.3
-      typescript:
-        specifier: npm:@typescript/typescript6@^6.0.0
-        version: '@typescript/typescript6@6.0.2'
-      vitest:
-        specifier: ^4.1.12
-        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@8.3.8(@types/node@22.19.21)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.48.0)(yaml@2.9.0))
-
   apps/ui:
     dependencies:
       '@dimensiondev/assets':
@@ -1151,10 +987,10 @@ importers:
         version: link:../../packages/perps
       '@dimensiondev/perps-core':
         specifier: ^1.4.7
-        version: 1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
+        version: 1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
       '@dimensiondev/perps-react':
         specifier: ^1.4.7
-        version: 1.4.7(@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)
+        version: 1.4.8(@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)
       '@dimensiondev/polymarket':
         specifier: workspace:^
         version: link:../../packages/polymarket
@@ -1472,11 +1308,11 @@ importers:
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
       '@dimensiondev/kline-core':
-        specifier: ^1.4.7
-        version: 1.4.7(react@19.2.9)
+        specifier: ^1.4.8
+        version: 1.4.8(react@19.2.9)
       '@dimensiondev/kline-hyperliquid':
-        specifier: ^1.4.7
-        version: 1.4.7(@dimensiondev/kline-core@1.4.7(react@19.2.9))(@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))
+        specifier: ^1.4.8
+        version: 1.4.8(@dimensiondev/kline-core@1.4.8(react@19.2.9))(@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))
       '@dimensiondev/markup':
         specifier: workspace:^
         version: link:../../packages/markup
@@ -1497,10 +1333,10 @@ importers:
         version: link:../../packages/perps
       '@dimensiondev/perps-core':
         specifier: ^1.4.6
-        version: 1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
+        version: 1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
       '@dimensiondev/perps-react':
         specifier: ^1.4.6
-        version: 1.4.7(@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)
+        version: 1.4.8(@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)
       '@dimensiondev/polymarket':
         specifier: workspace:^
         version: link:../../packages/polymarket
@@ -2224,7 +2060,7 @@ importers:
     devDependencies:
       '@dimensiondev/perps-react':
         specifier: ^1.4.6
-        version: 1.4.7(@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)
+        version: 1.4.8(@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)
       '@nktkas/hyperliquid':
         specifier: ^0.32.2
         version: 0.32.2(typescript@6.0.3)
@@ -2313,7 +2149,7 @@ importers:
         version: link:../markup
       '@dimensiondev/perps-core':
         specifier: ^1.4.7
-        version: 1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
+        version: 1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
@@ -4280,28 +4116,28 @@ packages:
     peerDependencies:
       postcss-selector-parser: '>=7.1.6 <8.0.0'
 
-  '@dimensiondev/kline-core@1.4.7':
-    resolution: {integrity: sha512-G9ZOTKXvY04xGkKAaEvyySWGoO1oZEsF3eK0S2nMbsal+Bmlv+YOiMJI6REkatVr6BwNqK4I99RyQ3JliAEmng==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-core/1.4.7/9cbae053c92c7a4a8e8e40e206d738caa4de9e46}
+  '@dimensiondev/kline-core@1.4.8':
+    resolution: {integrity: sha512-5iVPKE11w4YXOSswvNrN8Bk118etOvlZCOohqeLgT5bzM9QoWs8/Jg4PaFGVK036nn5dBurF4lfSZvhz8ppZSQ==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-core/1.4.8/0e8c4b3aec59d20dccb7d588f61447f364d1da7a}
     peerDependencies:
       react: 19.2.9
 
-  '@dimensiondev/kline-hyperliquid@1.4.7':
-    resolution: {integrity: sha512-jec6TXv9Aq/aqRkgWbqLYNltDAHEJlFW91/vEF33AWe+1Nsfid29xYEElyZBSAZ7Ci1ipAzb+jEBQNMwVjlQeg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-hyperliquid/1.4.7/f956859f6d6d6d515bd3eb0bdab75ab3120e215a}
+  '@dimensiondev/kline-hyperliquid@1.4.8':
+    resolution: {integrity: sha512-VEqHGsd1kgeCJLIfRKAcMsygU95vM8tXBbzSrKR3o6xl33X6JU/wzON2/MlSGC7iJnZow0x/6oYAfGCKn+1UUg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-hyperliquid/1.4.8/98bb52fe385e25fb6401332ba021ce11472292a1}
     peerDependencies:
-      '@dimensiondev/kline-core': ^1.4.7
-      '@dimensiondev/perps-core': ^1.4.7
+      '@dimensiondev/kline-core': ^1.4.8
+      '@dimensiondev/perps-core': ^1.4.8
       '@nktkas/hyperliquid': ^0.32.2
 
-  '@dimensiondev/perps-core@1.4.7':
-    resolution: {integrity: sha512-I6Yzg1KvjuuGIio/9lxT6TOZgqOE7viBVZMLaHoeKVMpk0jN0Lezt3PnanAewoljZvE7QuPjjsJ4Wne/XGEEPA==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-core/1.4.7/08d67bd34e0bbe5dce1880f4cfa1d3711efb0e91}
+  '@dimensiondev/perps-core@1.4.8':
+    resolution: {integrity: sha512-w25239ipiFFEDAqlFQN+fHJ2YIKcWRXoidUr8RUxbsrrV+bG7Jk6WZyvHmCpIM2NnU9t8cPMkWsf1mpj1gpg8g==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-core/1.4.8/f1104aadc7e1ea0370c84a2faa7f7277dff85d2a}
     peerDependencies:
       '@nktkas/hyperliquid': ^0.32.2
       bignumber.js: ^9.3.1
 
-  '@dimensiondev/perps-react@1.4.7':
-    resolution: {integrity: sha512-H+RVfQgRcjFDGsGeaJJhPgFvz/bdv7qcdg5OyUpLZPFEdJZf9fwbGarZf2MijBW8waH0oksi6VRokmHbgrFDyg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-react/1.4.7/e5145549e082bf1cf3b8d69f9d3c7cafe0a0a217}
+  '@dimensiondev/perps-react@1.4.8':
+    resolution: {integrity: sha512-hnyjVQ/uUts2zooyypcFb1eHOZCQ8WzFP40a+mvt5L4YSIQEJhl+PEYOCA3VaA1ttFQJFD/RCQ4i1vAkZVoL3Q==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-react/1.4.8/3e65899cea16c0e3327d43dac65512d867da0267}
     peerDependencies:
-      '@dimensiondev/perps-core': ^1.4.7
+      '@dimensiondev/perps-core': ^1.4.8
       '@nktkas/hyperliquid': ^0.32.2
       '@tanstack/react-query': 5.85.9
       react: 19.2.9
@@ -12787,9 +12623,6 @@ packages:
   jsonfile@6.2.1:
     resolution: {integrity: sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==}
 
-  jsqr@1.4.0:
-    resolution: {integrity: sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==}
-
   jsx-ast-utils@3.3.5:
     resolution: {integrity: sha512-ZZow9HBI5O6EPgSJLUb8n2NKgmVWTwCvHGwFuJlMjvLFqlGG6pjirPhtdsseaLZjSibD8eegzmYpUZwoIlj2cQ==}
     engines: {node: '>=4.0'}
@@ -17753,36 +17586,36 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.1.7
 
-  '@dimensiondev/kline-core@1.4.7(react@19.2.9)':
+  '@dimensiondev/kline-core@1.4.8(react@19.2.9)':
     dependencies:
       react: 19.2.9
 
-  '@dimensiondev/kline-hyperliquid@1.4.7(@dimensiondev/kline-core@1.4.7(react@19.2.9))(@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))':
+  '@dimensiondev/kline-hyperliquid@1.4.8(@dimensiondev/kline-core@1.4.8(react@19.2.9))(@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))':
     dependencies:
-      '@dimensiondev/kline-core': 1.4.7(react@19.2.9)
-      '@dimensiondev/perps-core': 1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
+      '@dimensiondev/kline-core': 1.4.8(react@19.2.9)
+      '@dimensiondev/perps-core': 1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
       '@nktkas/hyperliquid': 0.32.2(@typescript/typescript6@6.0.2)
 
-  '@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)':
+  '@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)':
     dependencies:
       '@nktkas/hyperliquid': 0.32.2(@typescript/typescript6@6.0.2)
       bignumber.js: 9.3.1
 
-  '@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1)':
+  '@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1)':
     dependencies:
       '@nktkas/hyperliquid': 0.32.2(typescript@6.0.3)
       bignumber.js: 9.3.1
 
-  '@dimensiondev/perps-react@1.4.7(@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)':
+  '@dimensiondev/perps-react@1.4.8(@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)':
     dependencies:
-      '@dimensiondev/perps-core': 1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
+      '@dimensiondev/perps-core': 1.4.8(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
       '@nktkas/hyperliquid': 0.32.2(@typescript/typescript6@6.0.2)
       '@tanstack/react-query': 5.85.9(react@19.2.9)
       react: 19.2.9
 
-  '@dimensiondev/perps-react@1.4.7(@dimensiondev/perps-core@1.4.7(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)':
+  '@dimensiondev/perps-react@1.4.8(@dimensiondev/perps-core@1.4.8(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(@tanstack/react-query@5.85.9(react@19.2.9))(react@19.2.9)':
     dependencies:
-      '@dimensiondev/perps-core': 1.4.7(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1)
+      '@dimensiondev/perps-core': 1.4.8(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1)
       '@nktkas/hyperliquid': 0.32.2(typescript@6.0.3)
       '@tanstack/react-query': 5.85.9(react@19.2.9)
       react: 19.2.9
@@ -28964,8 +28797,6 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.11
 
-  jsqr@1.4.0: {}
-
   jsx-ast-utils@3.3.5:
     dependencies:
       array-includes: 3.1.9
@@ -33043,10 +32874,10 @@ time:
   '@bprogress/next@3.2.12': '2025-04-14T15:15:02.291Z'
   '@cloudflare/workers-types@4.20260613.1': '2026-06-13T01:41:29.469Z'
   '@coral-xyz/anchor@0.32.1': '2025-10-10T02:34:12.654Z'
-  '@dimensiondev/kline-core@1.4.7': '2026-10-18T03:56:53Z'
-  '@dimensiondev/kline-hyperliquid@1.4.7': '2026-10-18T03:56:55Z'
-  '@dimensiondev/perps-core@1.4.7': '2026-10-18T03:56:50Z'
-  '@dimensiondev/perps-react@1.4.7': '2026-10-18T03:56:52Z'
+  '@dimensiondev/kline-core@1.4.8': '2026-12-08T02:43:18Z'
+  '@dimensiondev/kline-hyperliquid@1.4.8': '2026-12-08T02:43:20Z'
+  '@dimensiondev/perps-core@1.4.8': '2026-12-08T02:43:14Z'
+  '@dimensiondev/perps-react@1.4.8': '2026-12-08T02:43:16Z'
   '@farcaster/core@0.18.11': '2026-05-06T18:59:46.209Z'
   '@farcaster/miniapp-host@0.2.16': '2026-02-05T00:52:21.049Z'
   '@headlessui/react@2.2.10': '2026-04-07T17:12:43.551Z'
@@ -33176,7 +33007,6 @@ time:
   js-yaml@4.3.2: '2026-08-26T20:42:48.747Z'
   jscpd@5.1.2: '2026-09-03T08:41:30.392Z'
   jsdom@27.4.0: '2025-12-26T10:56:39.553Z'
-  jsqr@1.4.0: '2021-04-24T03:17:20.646Z'
   jwt-decode@4.0.0: '2023-10-27T08:54:17.048Z'
   knip@6.34.0: '2026-08-31T22:54:33.744Z'
   lexical@0.18.0: '2024-09-26T17:26:17.141Z'

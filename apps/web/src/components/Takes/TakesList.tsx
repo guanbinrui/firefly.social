@@ -2,6 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
+import type { NoResultsFallbackSize } from '@dimensiondev/ui/NoResultsFallback';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
@@ -40,12 +41,15 @@ export interface TakesListProps extends Pick<UseTakesOptions, 'queryKey' | 'quer
     surface?: TakesListSurface;
     /** A failed fetch renders the empty message instead of the load-error fallback. */
     emptyOnError?: boolean;
+    /**
+     * Empty-state size of a feed (a surface is always `md`): `md` under a profile tab strip, to
+     * match its sibling tabs; left out (`lg`) on full-page feeds such as Following.
+     */
+    emptySize?: NoResultsFallbackSize;
 }
 
 function renderItem(
-    index: number,
     item: TakeListItem,
-    listKey: string,
     replyComposeOptions: CommentComposeOptions,
     surface: TakesListSurface | undefined,
     badgeTarget: TakeBadgeTarget | null,
@@ -61,8 +65,6 @@ function renderItem(
                 post={post}
                 context={context}
                 target={surface?.target}
-                listKey={listKey}
-                index={index}
                 replyComposeOptions={replyComposeOptions}
                 footer={footer}
             />
@@ -74,8 +76,6 @@ function renderItem(
         <PlainCommentCell
             key={post.postId}
             post={post}
-            listKey={listKey}
-            index={index}
             badgeTarget={badgeTarget}
             // Thread the replier's own position onto replies opened
             // from this top-level comment so the reply renders a pill too.
@@ -98,6 +98,7 @@ export const TakesList = memo(function TakesList({
     replyComposeOptions = TAKE_REPLY_COMPOSE_OPTIONS,
     surface,
     emptyOnError = false,
+    emptySize,
 }: TakesListProps) {
     const badgeTarget = useMemo(() => resolvePageBadgeTarget(surface?.target), [surface?.target]);
     const queryResult = useTakes({
@@ -120,11 +121,12 @@ export const TakesList = memo(function TakesList({
                 listKey,
                 useWindowScroll: true,
                 computeItemKey: (index, item) => `${item.post.postId}-${index}`,
-                itemContent: (index, item) =>
-                    renderItem(index, item, listKey, replyComposeOptions, surface, badgeTarget),
+                itemContent: (index, item) => renderItem(item, replyComposeOptions, surface, badgeTarget),
             }}
             NoResultsFallbackProps={
-                surface ? { size: 'md', icon: <MailIcon />, message: emptyMessage } : { message: emptyMessage }
+                surface
+                    ? { size: 'md', icon: <MailIcon />, message: emptyMessage }
+                    : { size: emptySize, message: emptyMessage }
             }
             // The list drops posts on the client (comments on a feed, the surface filter), so a
             // loaded page can show nothing.

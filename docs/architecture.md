@@ -23,7 +23,7 @@ Layer 0 (base only):
 Layer 1 (base + Layer 0):
   @dimensiondev/ai-quota       — AI quota types, usage helpers, cached HTTP client (web + chat)
   @dimensiondev/constants
-  @dimensiondev/envs           — per-app entries: envs/web, envs/wallet, envs/dm, envs/hotpot
+  @dimensiondev/envs           — per-app entries: envs/web, envs/wallet, envs/dm, envs/campaigns
   @dimensiondev/exception-tracker
   @dimensiondev/hooks
   @dimensiondev/i18n           — Lingui bootstrap (instances, activation, catalog loading)
@@ -37,7 +37,7 @@ Layer 1 (base + Layer 0):
 Layer 1.5 (base + Layer 0 + 1; only apps and other Layer 1.5 packages may depend on them):
   @dimensiondev/ui             — Tailwind apps only; docs/adr/0004, 0005, 0007, 0008, 0009
   @dimensiondev/auth
-  @dimensiondev/campaign     — runtime shared by the campaign pages (campaigns, lol-worlds-2026, cs2-major-2026)
+  @dimensiondev/campaign     — runtime shared by the campaign pages (campaigns, cs2-major-2026)
   @dimensiondev/miniapps
   @dimensiondev/web3
 

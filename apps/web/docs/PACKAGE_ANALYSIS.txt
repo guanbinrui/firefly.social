@@ -3,7 +3,7 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2221
+Total packages: 2220
 Packages with multiple versions: 269
 
 Legend:
@@ -470,10 +470,10 @@ Packages with Single Version
  @csstools/css-tokenizer@4.0.0
  @csstools/postcss-cascade-layers@5.0.2
  @csstools/selector-specificity@5.0.0
-*@dimensiondev/kline-core@1.4.7
-*@dimensiondev/kline-hyperliquid@1.4.7
-*@dimensiondev/perps-core@1.4.7
-*@dimensiondev/perps-react@1.4.7
+*@dimensiondev/kline-core@1.4.8
+*@dimensiondev/kline-hyperliquid@1.4.8
+*@dimensiondev/perps-core@1.4.8
+*@dimensiondev/perps-react@1.4.8
  @discoveryjs/json-ext@0.5.7
  @discoveryjs/natural-compare@1.1.0
  @emotion/is-prop-valid@1.4.0
@@ -1730,7 +1730,6 @@ Packages with Single Version
  json-stable-stringify-without-jsonify@1.0.1
  json-stringify-safe@5.0.1
  jsonfile@6.2.1
- jsqr@1.4.0
  jsx-ast-utils@3.3.5
  jwt-decode@4.0.0
  keyv@4.5.4

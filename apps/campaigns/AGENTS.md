@@ -3,13 +3,13 @@
 One Next.js app that hosts every new Firefly campaign. The root `AGENTS.md` describes repo-wide conventions; this is the map. The runtime (backend selection, session, bridges, providers) is `@dimensiondev/campaign`; read its README first.
 
 - **One campaign = one folder**, `src/app/<slug>/`: route, components, messages, images, fonts and theme together. Its `layout.tsx` is a root layout, so a campaign has its own `<html>`, fonts and stylesheet. There is no `src/app/layout.tsx`; do not add one.
-- A campaign imports only its own folder, `#/shared/*` and packages. ESLint enforces it (`rules/eslint-campaign-boundaries.mjs`), because the folder is deleted when the campaign is over.
+- A campaign imports only its own folder, `#/shared/*` and packages. ESLint enforces it (`rules/eslint-campaign-boundaries.mjs`), so changing a new campaign never breaks an old one. To reuse something, copy it into your folder.
 - `src/shared/` is app wiring only (`createCampaign`, `CampaignDocument`, `telemetry`, `site`). Reusable logic goes to `packages/campaign`.
-- Import images from the campaign folder (`import hero from '#/app/<slug>/images/hero.jpg'`) instead of using `public/`, so they are deleted with it and get the `basePath` for free.
+- Import images from the campaign folder (`import hero from '#/app/<slug>/images/hero.jpg'`) instead of using `public/`, so they stay with it and get the `basePath` for free.
 - `theme.css` is Tailwind v4 with `source(none)` + `@source './'`: only classes inside the campaign folder are generated.
-- i18n is **next-intl**, not Lingui: `messages/{en,zh-Hans,zh-Hant}.json` per campaign, same keys in each.
+- i18n is **next-intl**, not Lingui: `messages/{en,zh-Hans,zh-Hant}.json` per campaign, same keys in each. A campaign with more languages passes its own `locale` to `CampaignDocument` (see `hotpot`).
 - Env comes from `@dimensiondev/envs/campaigns`, shared by all campaigns. Keep new keys optional, or one campaign's missing key breaks the others' build.
-- Telemetry: `src/shared/telemetry.ts` has the events every campaign reports; the `activity` parameter tells campaigns apart.
+- Telemetry: `src/shared/telemetry.ts` has the events every campaign reports; the `activity` parameter tells campaigns apart. `lol-worlds` keeps its own enum from when it was a separate app (dictionary platform `lol-worlds-2026`).
 
 ## Start a campaign
 
@@ -21,8 +21,19 @@ A deployed campaign is reachable by its direct URL before the activity exists. D
 
 ## End a campaign
 
-The backend `offline_time` replaces the page with the "ended" dialog. After that, delete `src/app/<slug>/` and any env key only it used.
+The backend `offline_time` replaces the page on firefly.social with the "ended" dialog. Keep the folder: ended campaigns stay here, and open at their direct URL, as a reference for the next one.
+
+## Campaigns to borrow from
+
+| Folder            | What it has                                                                                                                                                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `firefly-is-back` | Static notice (FW-8448), no sign-in and no data: opens in English, on-page switcher for Chinese. The smallest example                                                                                                               |
+| `gta6`            | Polymarket market cards with live odds (no sign-in), odds ticker, countdown that follows the backend activity, CSS-only motion with reduced-motion fallbacks                                                                        |
+| `hotpot`          | Quest giveaway: follow and share quests on X through the web and native bridges, step roadmap, winners per draw round, voucher dialog with a QR code to save, on-page switcher for six languages. Notes in its `README.md`          |
+| `lol-worlds`      | Points contest: sign-up dialog with a wallet balance check, personal dashboard, paginated leaderboard with an own-rank bar, prize table, esports match list with live Polymarket prices over WebSocket. Backend: `/v1/lol-worlds/*` |
 
 ## Deploy
 
-One Vercel project, `firefly-campaigns` (`firefly-campaigns.firefly.social`), whose production branch is `main`: a merge is live at once, with no pick into `released`.
+One Vercel project, `firefly-social-campaigns` (`firefly-campaigns.firefly.social`), whose production branch is `main`: a merge is live at once, with no pick into `released`.
+
+Vercel root directory is `apps/campaigns`. `vercel.json` runs a filtered pnpm install (avoids GitHub Packages deps the app does not need) and `.vercel-config/setup.sh` builds the workspace packages that export `dist/` before `next build`. Ignored Build Step builds only `main` and `released`, like the other projects, so PR branches get no preview.
