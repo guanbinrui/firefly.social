@@ -10,11 +10,46 @@ import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
-import Hls from 'hls.js';
-import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
+import Hls, { FetchLoader, type LoaderContext } from 'hls.js';
+import { type ChangeEvent, type CSSProperties, memo, useCallback, useEffect, useRef, useState } from 'react';
+
+import { touchTargetClassName } from '#/touchTargetClassName.js';
 
 /** Stream relay fallback when rate-limited: finite `endN.ts` playlist that 404s. */
 const STALE_END_PLAYLIST_SEGMENT = /end\d+\.ts/i;
+
+// X's video CDN returns 403 when a cross-origin Referer is sent, while the document
+// keeps strict-origin-when-cross-origin for Google One Tap and embeds. Neither <video>
+// nor XMLHttpRequest supports referrerPolicy, so HlsPlayer loads these hosts via fetch.
+const NO_REFERRER_MEDIA_HOSTS = new Set(['video.twimg.com']);
+
+export function isNoReferrerMediaUrl(url: string): boolean {
+    try {
+        const parsed = new URL(url);
+        return (
+            (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+            NO_REFERRER_MEDIA_HOSTS.has(parsed.hostname.toLowerCase())
+        );
+    } catch {
+        return false;
+    }
+}
+
+export function createNoReferrerHlsRequest(context: LoaderContext, initParams: RequestInit): Request {
+    return new Request(context.url, { ...initParams, referrerPolicy: 'no-referrer' });
+}
+
+export async function fetchMediaBlobUrl(url: string, signal: AbortSignal): Promise<string> {
+    const response = await fetch(url, { referrerPolicy: 'no-referrer', signal });
+    if (!response.ok) {
+        throw new Error(`Media request failed with status ${response.status}`);
+    }
+    const blob = await response.blob();
+    if (signal.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+    }
+    return URL.createObjectURL(blob);
+}
 
 function isStaleStreamEndSegmentUrl(url: string): boolean {
     return STALE_END_PLAYLIST_SEGMENT.test(url);
@@ -72,6 +107,27 @@ const MAX_STALE_END_RELOADS = 5;
 // Emitted as a static asset by the bundler; hls.js shares one worker across players.
 const HLS_WORKER_URL = new URL('hls.js/dist/hls.worker.js', import.meta.url).href;
 
+const CONTROL_BUTTON_CLASS_NAME = cn(
+    'focus-visible:ring-highlight hover:text-highlight rounded p-1 text-white transition-colors focus-visible:outline-none focus-visible:ring-2',
+    touchTargetClassName('compact'),
+);
+
+/** A slim track with a small brand-coloured thumb; the played part is painted by getRangeFillStyle. */
+const RANGE_CLASS_NAME = cn(
+    // Only the size animates: Chrome cross-fades a changing background, which made the fill trail the thumb.
+    'cursor-pointer appearance-none rounded-full transition-[height,width]',
+    '[&::-webkit-slider-thumb]:bg-highlight [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full',
+    '[&::-moz-range-thumb]:bg-highlight [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0',
+);
+
+/** Paints the track up to the centre of the 12px thumb, which travels 12px less than the track's width. */
+function getRangeFillStyle(percent: number): CSSProperties {
+    const stop = `calc(6px + (100% - 12px) * ${Math.max(0, Math.min(100, percent)) / 100})`;
+    return {
+        background: `linear-gradient(to right, rgb(var(--color-highlight)) ${stop}, rgb(255 255 255 / 0.2) ${stop})`,
+    };
+}
+
 function formatTime(seconds: number) {
     if (isNaN(seconds)) return '00:00';
 
@@ -97,6 +153,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 }) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const hlsRef = useRef<Hls | null>(null);
+    const mediaCleanupRef = useRef<(() => void) | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const networkRetriesRef = useRef(0);
     const liveErrorSinceRef = useRef<number | null>(null);
@@ -124,15 +181,30 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const [isBuffering, setIsBuffering] = useState(false);
     const [showControls, setShowControls] = useState(false);
     const [hasInteracted, setHasInteracted] = useState(false);
+    const hasInteractedRef = useRef(false);
+    hasInteractedRef.current = hasInteracted;
+    const inViewRef = useRef(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
     // Non-live players exist only near the viewport: no manifest fetch or hls timers for off-screen rows.
     const [nearView, setNearView] = useState(mode === 'live');
     const controlsTimeoutRef = useRef<number | null>(null);
 
+    const attemptViewportAutoPlay = useCallback(() => {
+        const video = videoRef.current;
+        if (!video || hasInteractedRef.current || !inViewRef.current || document.hidden) return;
+        video.muted = true;
+        video.play()?.catch(() => {
+            video.muted = true;
+            video.play()?.catch(() => {});
+        });
+    }, []);
+
     const initPlayer = useCallback(() => {
         const video = videoRef.current;
         if (!video || !nearView) return;
 
+        mediaCleanupRef.current?.();
+        mediaCleanupRef.current = null;
         if (hlsRef.current) {
             hlsRef.current.destroy();
             hlsRef.current = null;
@@ -152,12 +224,19 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         loadStartedRef.current = false;
 
         const isM3U8 = src.toLowerCase().includes('.m3u8');
+        const needsNoReferrer = isNoReferrerMediaUrl(src);
 
         if (isM3U8 && Hls.isSupported()) {
             const hls = new Hls({
                 enableWorker: true,
                 // The ESM build has no inlined worker, so without a path hls.js demuxes on the main thread.
                 workerPath: HLS_WORKER_URL,
+                ...(needsNoReferrer && typeof fetch === 'function' && typeof ReadableStream === 'function'
+                    ? {
+                          loader: FetchLoader,
+                          fetchSetup: createNoReferrerHlsRequest,
+                      }
+                    : {}),
                 // Low-latency mode chases the live edge aggressively, which hammers a
                 // flaky CDN; disable it so we keep a small cushion and tolerate gaps.
                 lowLatencyMode: false,
@@ -211,6 +290,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
                     video.play()?.catch(() => setIsPlaying(false));
+                } else if (enableViewportAutoPlay) {
+                    attemptViewportAutoPlay();
                 }
             });
 
@@ -305,14 +386,14 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
             return;
         } else {
             // Standard video (webm, mp4) or Native HLS support
-            video.src = src;
-
             const onLoadedMetadata = () => {
                 setLoading(false);
                 if (resumeAtRef.current) video.currentTime = resumeAtRef.current;
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
                     video.play()?.catch(() => setIsPlaying(false));
+                } else if (enableViewportAutoPlay) {
+                    attemptViewportAutoPlay();
                 }
             };
 
@@ -324,17 +405,49 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
             video.addEventListener('loadedmetadata', onLoadedMetadata);
             video.addEventListener('error', onVideoError);
 
-            return () => {
+            let controller: AbortController | null = null;
+            let objectUrl: string | null = null;
+
+            if (needsNoReferrer && !isM3U8) {
+                controller = new AbortController();
+                const currentController = controller;
+                void fetchMediaBlobUrl(src, currentController.signal)
+                    .then((blobUrl) => {
+                        if (currentController.signal.aborted) {
+                            URL.revokeObjectURL(blobUrl);
+                            return;
+                        }
+                        objectUrl = blobUrl;
+                        video.src = blobUrl;
+                    })
+                    .catch(() => {
+                        if (currentController.signal.aborted) return;
+                        setError('unsupported-format');
+                        setLoading(false);
+                    });
+            } else {
+                video.src = src;
+            }
+
+            const cleanup = () => {
+                controller?.abort();
                 video.removeEventListener('loadedmetadata', onLoadedMetadata);
                 video.removeEventListener('error', onVideoError);
                 video.removeAttribute('src');
                 video.load();
+                if (objectUrl) {
+                    URL.revokeObjectURL(objectUrl);
+                    objectUrl = null;
+                }
             };
+            mediaCleanupRef.current = cleanup;
+            return cleanup;
         }
-    }, [src, autoPlay, enableViewportAutoPlay, mode, nearView]);
+    }, [src, autoPlay, enableViewportAutoPlay, mode, nearView, attemptViewportAutoPlay]);
 
     useEffect(() => {
         resumeAtRef.current = 0;
+        hasInteractedRef.current = false;
         setHasInteracted(false);
     }, [src]);
 
@@ -357,32 +470,28 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     }, [mode]);
 
     useEffect(() => {
-        const cleanup = initPlayer();
+        initPlayer();
         return () => {
-            if (typeof cleanup === 'function') cleanup();
+            mediaCleanupRef.current?.();
+            mediaCleanupRef.current = null;
             if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
-            if (hlsRef.current) hlsRef.current.destroy();
+            if (hlsRef.current) {
+                hlsRef.current.destroy();
+                hlsRef.current = null;
+            }
         };
     }, [initPlayer]);
 
     useEffect(() => {
-        if (!enableViewportAutoPlay || !containerRef.current) return;
-
-        let inView = false;
-        const autoPlay = () => {
-            const video = videoRef.current;
-            if (!video || hasInteracted || !inView || document.hidden) return;
-            video.muted = true;
-            video.play()?.catch(() => {
-                video.muted = true;
-                video.play()?.catch(() => {});
-            });
-        };
+        if (!enableViewportAutoPlay || !containerRef.current) {
+            inViewRef.current = false;
+            return;
+        }
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                inView = entry.isIntersecting;
-                if (inView) autoPlay();
+                inViewRef.current = entry.isIntersecting;
+                if (entry.isIntersecting) attemptViewportAutoPlay();
                 else videoRef.current?.pause();
             },
             { threshold: 1 },
@@ -390,17 +499,18 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
         // Muted autoplay is decoration: pause it while the tab is hidden so hls.js stops loading.
         const onVisibilityChange = () => {
-            if (!document.hidden) autoPlay();
-            else if (!hasInteracted) videoRef.current?.pause();
+            if (!document.hidden) attemptViewportAutoPlay();
+            else if (!hasInteractedRef.current) videoRef.current?.pause();
         };
 
         observer.observe(containerRef.current);
         document.addEventListener('visibilitychange', onVisibilityChange);
         return () => {
+            inViewRef.current = false;
             observer.disconnect();
             document.removeEventListener('visibilitychange', onVisibilityChange);
         };
-    }, [enableViewportAutoPlay, hasInteracted]);
+    }, [enableViewportAutoPlay, attemptViewportAutoPlay]);
 
     // A feed of videos would otherwise load every one of them; create players only near the viewport.
     useEffect(() => {
@@ -564,6 +674,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
+                                hasInteractedRef.current = false;
                                 setHasInteracted(false);
                                 initPlayer();
                             }}
@@ -616,14 +727,16 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
             <div
                 className={cn(
-                    'z-1 absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-1 pb-1 pt-20 transition-opacity duration-500',
+                    // `dark`: the bar always sits on video, so it takes the dark theme's brand colour.
+                    // Below md the player is under 200px tall: a shorter scrim and tighter rows keep the picture visible.
+                    'z-1 dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-1 pb-1 pt-8 transition-opacity duration-500 md:from-black/90 md:via-black/40 md:pt-20',
                     showControls || mode === 'gif' ? 'opacity-100' : 'opacity-0',
                 )}
             >
                 {mode !== 'gif' ? (
                     <>
                         {mode !== 'live' ? (
-                            <div className="group/progress relative mb-4 px-2">
+                            <div className="group/progress relative mb-1 flex px-2 md:mb-4">
                                 <input
                                     type="range"
                                     min="0"
@@ -633,7 +746,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     onClick={(e) => e.stopPropagation()}
                                     aria-label={t`Video progress`}
                                     aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
-                                    className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-blue-500 transition-all hover:h-2"
+                                    className={cn(RANGE_CLASS_NAME, 'h-1 w-full md:h-1.5 md:hover:h-2')}
+                                    style={getRangeFillStyle(isNaN(progress) ? 0 : progress)}
                                 />
                             </div>
                         ) : null}
@@ -646,9 +760,13 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         togglePlay();
                                     }}
                                     aria-label={isPlaying ? t`Pause video` : t`Play video`}
-                                    className="focus-visible:ring-highlight rounded text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 active:scale-95"
+                                    className={cn(CONTROL_BUTTON_CLASS_NAME, 'hover:scale-110 active:scale-95')}
                                 >
-                                    {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
+                                    {isPlaying ? (
+                                        <PauseIcon className="size-5 md:size-6" />
+                                    ) : (
+                                        <PlayIcon className="size-5 md:size-6" />
+                                    )}
                                 </button>
 
                                 <div className="group/volume relative flex items-center gap-2">
@@ -658,12 +776,12 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                             toggleMute();
                                         }}
                                         aria-label={isMuted || volume === 0 ? t`Unmute video` : t`Mute video`}
-                                        className="focus-visible:ring-highlight rounded p-1 text-white transition-colors hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2"
+                                        className={CONTROL_BUTTON_CLASS_NAME}
                                     >
                                         {isMuted || volume === 0 ? (
-                                            <VolumeOffIcon className="size-6" />
+                                            <VolumeOffIcon className="size-5 md:size-6" />
                                         ) : (
-                                            <VolumeIcon className="size-6" />
+                                            <VolumeIcon className="size-5 md:size-6" />
                                         )}
                                     </button>
                                     <input
@@ -675,7 +793,11 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         onChange={handleVolumeChange}
                                         onClick={(e) => e.stopPropagation()}
                                         aria-label={t`Video volume`}
-                                        className="h-1.5 w-0 cursor-pointer appearance-none overflow-hidden rounded-full bg-white/20 accent-blue-500 transition-all focus-visible:w-20 group-hover/volume:w-20"
+                                        className={cn(
+                                            RANGE_CLASS_NAME,
+                                            'h-1.5 w-0 overflow-hidden focus-visible:w-20 group-hover/volume:w-20',
+                                        )}
+                                        style={getRangeFillStyle((isMuted ? 0 : isNaN(volume) ? 1 : volume) * 100)}
                                     />
                                 </div>
 
@@ -700,12 +822,12 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         toggleFullscreen();
                                     }}
                                     aria-label={isFullscreen ? t`Exit full screen` : t`Full screen`}
-                                    className="focus-visible:ring-highlight rounded p-1 text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2"
+                                    className={cn(CONTROL_BUTTON_CLASS_NAME, 'hover:scale-110')}
                                 >
                                     {isFullscreen ? (
-                                        <MinimizeIcon className="size-6" />
+                                        <MinimizeIcon className="size-5 md:size-6" />
                                     ) : (
-                                        <MaximizeIcon className="size-6" />
+                                        <MaximizeIcon className="size-5 md:size-6" />
                                     )}
                                 </button>
                             </div>
@@ -719,9 +841,13 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                 togglePlay();
                             }}
                             aria-label={isPlaying ? t`Pause GIF` : t`Play GIF`}
-                            className="focus-visible:ring-highlight rounded text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 active:scale-95"
+                            className={cn(CONTROL_BUTTON_CLASS_NAME, 'hover:scale-110 active:scale-95')}
                         >
-                            {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
+                            {isPlaying ? (
+                                <PauseIcon className="size-5 md:size-6" />
+                            ) : (
+                                <PlayIcon className="size-5 md:size-6" />
+                            )}
                         </button>
                         <span className="text-micro rounded border border-white/10 bg-white/20 px-1 py-0.5 font-bold uppercase leading-4 tracking-widest text-white">
                             <Trans>GIF</Trans>

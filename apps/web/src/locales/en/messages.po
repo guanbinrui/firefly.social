@@ -1753,6 +1753,9 @@ msgstr "Sending"
 msgid "{0} reposts"
 msgstr "{0} reposts"
 
+msgid "Sign in with the Firefly app?"
+msgstr "Sign in with the Firefly app?"
+
 msgid "The author has disabled comments on this post."
 msgstr "The author has disabled comments on this post."
 
@@ -9221,6 +9224,9 @@ msgstr "You're trying to connect a different account than the one currently acti
 msgid "Post, like, or comment on anything"
 msgstr "Post, like, or comment on anything"
 
+msgid "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
+msgstr "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
+
 msgid "No transfers in the last 90 days"
 msgstr "No transfers in the last 90 days"
 
@@ -9523,6 +9529,9 @@ msgstr "Article liked."
 
 msgid "Allowance token"
 msgstr "Allowance token"
+
+msgid "Explore without signing in"
+msgstr "Explore without signing in"
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "This can’t be undone, and the scheduled send will be cancelled."
