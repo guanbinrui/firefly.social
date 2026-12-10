@@ -3462,6 +3462,9 @@ msgstr "暫無交易記錄"
 msgid "Net worth"
 msgstr "淨值"
 
+msgid "Suggested follow-ups"
+msgstr "推薦追問"
+
 msgid "Semifinals"
 msgstr "半決賽"
 
@@ -5639,6 +5642,10 @@ msgstr "草稿"
 
 msgid "Liquidated"
 msgstr "已強平"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "已完成 {done}/{0}"
 
 msgid "Sign Message"
 msgstr "簽署訊息"
@@ -8126,6 +8133,9 @@ msgstr "訂單簿"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}時： {1}分： {2}秒"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "大戶（帳戶數）"
 
@@ -8739,6 +8749,9 @@ msgstr "連接 {displayName} 失敗"
 
 msgid "Graph"
 msgstr "圖表"
+
+msgid "Partly"
+msgstr "部分"
 
 msgid "Failed to load holders"
 msgstr "載入擁有者失敗"
@@ -9534,9 +9547,6 @@ msgstr "按赞成功。"
 
 msgid "Allowance token"
 msgstr "授權代幣"
-
-msgid "Explore without signing in"
-msgstr "不登入，先逛逛"
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "此操作無法撤銷，預約發送將被取消。"

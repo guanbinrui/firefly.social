@@ -6,18 +6,23 @@ type ProgramKey = keyof typeof OPENUI_PROGRAMS;
 type SampleKey = keyof typeof OPENUI_SAMPLES;
 
 /** One example: the reply rendered live, and the program it contains as Usage. */
-function demo(label: string, description: string, key: ProgramKey & SampleKey) {
+function demo(label: string, description: string, key: ProgramKey & SampleKey, followups = false) {
     return {
         label,
         description,
-        render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} />,
+        render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} followups={followups} />,
         usage: fence(OPENUI_PROGRAMS[key]),
     };
 }
 
 /** A whole reply, several programs between prose: Usage shows the reply as the agent writes it. */
-function recipe(label: string, description: string, key: SampleKey) {
-    return { label, description, render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} />, usage: OPENUI_SAMPLES[key] };
+function recipe(label: string, description: string, key: SampleKey, followups = false) {
+    return {
+        label,
+        description,
+        render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} followups={followups} />,
+        usage: OPENUI_SAMPLES[key],
+    };
 }
 
 export const openUiCategory: CatalogCategory = {
@@ -87,7 +92,7 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-data',
             title: 'Data',
             description:
-                'Nodes that present figures and facts: Stats of Stat for 2–4 headline numbers, Badge for a one-word verdict, Callout for the sentence to read before acting, Progress for one share, Stack for the parts of a whole, Range for where a value sits between two ends, KeyValue for a list of details, Table for 3 or more things on the same columns, and Gauge for one reading on a 0–100 dial. Every figure is copied from a tool result. None of them is a card: they never count toward the four-card budget.',
+                'Nodes that present figures and facts: Stats of Stat for 2–4 headline numbers, Badge for a one-word verdict, Callout for the sentence to read before acting, Progress for one share, Stack for the parts of a whole, Range for where a value sits between two ends, KeyValue for a list of details, Table for 3 or more things on the same columns (with ✓/✗ status cells and a highlighted column), Gauge for one reading on a 0–100 dial, BarList for a ranking or per-dimension scores, and Countdown for the time left to a moment. Every figure is copied from a tool result. None of them is a card: they never count toward the four-card budget.',
             examples: [
                 demo(
                     'stats + progress',
@@ -163,6 +168,31 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'Table(columns, rows): 2–6 header strings, then 2–8 rows of {cells: {value, color?}[]}. Cells are plain strings; a row whose cell count differs from the columns is dropped. For two things use a Row of Cards, for a series use DataChart.',
                     'table',
                 ),
+                demo(
+                    'table status + highlight',
+                    'A cell may carry status: yes (✓), no (✗) or partial (dash), with its value "" or a short qualifier; the mark is read out as Yes, No or Partly. Table(columns, rows, highlight?) tints the column whose header equals highlight, for the recommended option.',
+                    'tableStatus',
+                ),
+                demo(
+                    'stat sparkline + before',
+                    'Stat(label, value, change?, trend?, points?, from?). points draws a small line of the recent series, coloured by trend, or by where the series went when there is no trend. from prints the earlier value as "from → value".',
+                    'statSparkline',
+                ),
+                demo(
+                    'bar list',
+                    'BarList(items) of up to 8 {label, value, display?, color?}: bars scaled to the largest value, display is the printed figure. Negative or unlabelled rows are dropped; all zeros draws nothing.',
+                    'barList',
+                ),
+                demo(
+                    'scorecard',
+                    'A Title and Caption for the overall verdict over a BarList of 0–100 scores: the scorecard without a dedicated node.',
+                    'scorecard',
+                ),
+                demo(
+                    'countdown',
+                    "Countdown(time, label?): ticks every second to an ISO 8601 time and prints the moment in the reader's locale. A time that has passed says Ended; one Date cannot read draws nothing.",
+                    'countdown',
+                ),
             ],
         },
         {
@@ -197,6 +227,16 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'Two Lists, each in a Col of a Row, then a Callout: the pros/cons answer without a dedicated node.',
                     'prosCons',
                 ),
+                demo(
+                    'checklist',
+                    'Checklist(items) of up to 10 strings the reader ticks off. Ticks live in the page only and reset on reload.',
+                    'checklist',
+                ),
+                demo(
+                    'copy block',
+                    'CopyBlock(text, title?): monospace text with its line breaks and a copy button. Past 12 lines it starts folded behind Show more.',
+                    'copyBlock',
+                ),
             ],
         },
         {
@@ -210,6 +250,27 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'refused',
                     'Links to another site: the button is dropped, the inline link keeps its words as plain text.',
                     'linkRefused',
+                ),
+            ],
+        },
+        {
+            slug: 'openui-interactive',
+            title: 'Tabs, folds & follow-ups',
+            description:
+                "Tabs(children) shows two to four TabItem(label, children) views one at a time; every panel stays mounted, and the cards in all of them count against the reply's four. Collapsible(title, children, open?) is a native details element that starts folded; several in a row make an accordion. ActionChips(items) are up to four follow-up questions (each at most 60 characters) sent as the next user message: only the latest reply can send, so they draw nothing in older replies, shared threads or anywhere OpenUiReply has no onSendFollowup. Sources(items) lists Source(title, url) links under an answer: https only, with the real hostname shown and no favicon fetched.",
+            examples: [
+                demo('tabs', 'One fee comparison, a tab per chain.', 'tabs'),
+                demo('collapsible', 'A headline number with the calculation and the risks folded away.', 'collapsible'),
+                demo(
+                    'action chips',
+                    'Follow-ups under a reply; tap one to see what would be sent.',
+                    'actionChips',
+                    true,
+                ),
+                demo(
+                    'sources',
+                    'Sources under a summary. The javascript: source is dropped; the others show their hostname.',
+                    'sources',
                 ),
             ],
         },
@@ -302,6 +363,12 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'market mood',
                     'A Gauge for sentiment, then a ranked EntityList: two programs in one reply.',
                     'recipeSentiment',
+                ),
+                recipe(
+                    'compare across chains',
+                    'Tabs for each chain, a Collapsible for the why, then ActionChips and Sources to close the block.',
+                    'recipeCompare',
+                    true,
                 ),
                 recipe('what it looks like', 'An ImageGallery between two paragraphs.', 'gallery'),
                 recipe(

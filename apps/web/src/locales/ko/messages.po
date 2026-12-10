@@ -3462,6 +3462,9 @@ msgstr "거래 내역이 없습니다"
 msgid "Net worth"
 msgstr "순자산"
 
+msgid "Suggested follow-ups"
+msgstr "추천 후속 질문"
+
 msgid "Semifinals"
 msgstr "4강"
 
@@ -5639,6 +5642,10 @@ msgstr "임시 저장"
 
 msgid "Liquidated"
 msgstr "청산됨"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0}개 중 {done}개 완료"
 
 msgid "Sign Message"
 msgstr "메시지 서명"
@@ -8126,6 +8133,9 @@ msgstr "호가창"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}시: {1}분: {2}초"
 
+msgid "Seconds"
+msgstr "초"
+
 msgid "Top traders (accounts)"
 msgstr "상위 트레이더 (계정)"
 
@@ -8739,6 +8749,9 @@ msgstr "{displayName} 연결에 실패했습니다"
 
 msgid "Graph"
 msgstr "그래프"
+
+msgid "Partly"
+msgstr "부분적"
 
 msgid "Failed to load holders"
 msgstr "보유자를 불러오지 못했습니다"
@@ -9534,9 +9547,6 @@ msgstr "아티클에 좋아요를 눌렀습니다."
 
 msgid "Allowance token"
 msgstr "허용량 토큰"
-
-msgid "Explore without signing in"
-msgstr "로그인 없이 둘러보기"
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "이 작업은 취소할 수 없으며 예약 전송이 취소됩니다."

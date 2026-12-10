@@ -186,6 +186,9 @@ msgstr "¿Cuáles son las noticias más importantes de hoy sobre Web3 y cripto, 
 msgid "No bookmarks yet"
 msgstr "Aún no hay marcadores"
 
+msgid "No"
+msgstr "No"
+
 msgid "Previous month"
 msgstr "Mes anterior"
 
@@ -586,6 +589,9 @@ msgstr "Lee lo último de Vitalik"
 msgid "Failed to load GIFs"
 msgstr "No se pudieron cargar los GIF"
 
+msgid "Minutes"
+msgstr "Minutos"
+
 msgid "Host"
 msgstr "Anfitrión"
 
@@ -945,6 +951,9 @@ msgstr "Patrimonio"
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "¿Qué pasó en esta transacción? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
+msgid "Suggested follow-ups"
+msgstr "Preguntas sugeridas"
+
 msgid "Send Solana Transaction"
 msgstr "Enviar transacción de Solana"
 
@@ -1179,6 +1188,9 @@ msgstr "Consulta el TVL de \"uni\"."
 
 msgid "Not staked"
 msgstr "Sin stakear"
+
+msgid "Days"
+msgstr "Días"
 
 msgid "Skill Mode"
 msgstr "Modo de la habilidad"
@@ -1472,6 +1484,9 @@ msgstr "salida {exitCode}"
 msgid "Over the {0} limit"
 msgstr "Supera el límite de {0}"
 
+msgid "Yes"
+msgstr "Sí"
+
 msgid "Hide results"
 msgstr "Ocultar resultados"
 
@@ -1557,6 +1572,10 @@ msgstr[1] "# publicaciones de {label}"
 
 msgid "Which lending protocols on Base have the largest TVL?"
 msgstr "¿Qué protocolos de préstamos en Base tienen el mayor TVL?"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} de {0} hechos"
 
 msgid "Updated {updated}"
 msgstr "Actualizado {updated}"
@@ -2248,6 +2267,9 @@ msgstr "Hacer una pregunta"
 msgid "It can't take new messages. Start a new chat to continue."
 msgstr "No puede recibir mensajes nuevos. Inicia un chat nuevo para continuar."
 
+msgid "Seconds"
+msgstr "Segundos"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (cuentas)"
 
@@ -2389,6 +2411,9 @@ msgstr "DEX con mayor volumen"
 
 msgid "Rank chains by TVL"
 msgstr "Ranking de cadenas por TVL"
+
+msgid "Partly"
+msgstr "Parcialmente"
 
 msgid "Paste an Etherscan link and get a plain-language summary."
 msgstr "Pega un enlace de Etherscan y obtén un resumen claro."
@@ -2541,6 +2566,9 @@ msgstr "Pausar GIF"
 
 msgid "Could not create the share link."
 msgstr "No se pudo crear el enlace para compartir."
+
+msgid "Hours"
+msgstr "Horas"
 
 msgid "Close"
 msgstr "Cerrar"

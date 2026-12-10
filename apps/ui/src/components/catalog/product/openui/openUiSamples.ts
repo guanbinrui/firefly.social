@@ -340,6 +340,102 @@ tb = Table(["Pool", "Liquidity", "24h"], [
 
 /** Bare programs, for the Usage blocks. */
 
+const TABS = `root = Box([h, t])
+h = Text("USDC transfer cost by chain", "semibold")
+t = Tabs([eth, base, sol])
+eth = TabItem("Ethereum", [ethStats, ethNote])
+ethStats = Stats([ethFee, ethTime])
+ethFee = Stat("Fee", "$1.84", "+12% 24h", "up")
+ethTime = Stat("Finality", "~13 min")
+ethNote = Caption("Gas 9 gwei at 14:00 UTC", null, "xs")
+base = TabItem("Base", [baseStats])
+baseStats = Stats([baseFee, baseTime])
+baseFee = Stat("Fee", "$0.004")
+baseTime = Stat("Finality", "~2 s")
+sol = TabItem("Solana", [solStats])
+solStats = Stats([solFee, solTime])
+solFee = Stat("Fee", "$0.0006")
+solTime = Stat("Finality", "~13 s")`;
+
+const COLLAPSIBLE = `root = Box([t, c, math, risks])
+t = Title("$41,820", "lg")
+c = Caption("Liquidation price, 10x long BTC from $45,600")
+math = Collapsible("How it is calculated", [k])
+k = KeyValue([k1, k2, k3])
+k1 = KeyValueItem("Entry", "$45,600")
+k2 = KeyValueItem("Initial margin", "10%")
+k3 = KeyValueItem("Maintenance margin", "0.5%")
+risks = Collapsible("Risks", [l])
+l = List([l1, l2])
+l1 = ListItem("Funding is paid every 8 hours and moves your liquidation price.", "warning")
+l2 = ListItem("A wick through the price closes the whole position.", "danger")`;
+
+const ACTION_CHIPS = `root = Box([t, a])
+t = Text("ETH is up 3.2% today on ETF inflows.")
+a = ActionChips(["Compare with SOL", "Show the 30-day chart", "Draft a post about it"])`;
+
+const SOURCES = `root = Box([l, s])
+l = List([l1, l2])
+l1 = ListItem("Spot ETH ETFs took in $420M on Tuesday, the most since launch.", "success")
+l2 = ListItem("Analysts tie the flows to the staking approval.")
+s = Sources([s1, s2, s3])
+s1 = Source("ETH ETFs log record inflows", "https://www.coindesk.com/markets/eth-etf-inflows")
+s2 = Source("The Block", "https://www.theblock.co/data/etfs")
+s3 = Source("Refused", "javascript:alert(1)")`;
+
+const RECIPE_COMPARE = `root = Box([h, t, more, a, s])
+h = Text("Stablecoin yield on three chains", "semibold")
+t = Tabs([eth, base])
+eth = TabItem("Ethereum", [ethStats])
+ethStats = Stats([e1, e2])
+e1 = Stat("Best APY · Aave v3", "5.1%")
+e2 = Stat("TVL", "$2.4B")
+base = TabItem("Base", [baseStats])
+baseStats = Stats([b1, b2])
+b1 = Stat("Best APY · Morpho", "7.8%")
+b2 = Stat("TVL", "$310M")
+more = Collapsible("Why Base pays more", [why])
+why = Text("Lending demand on Base outruns its deposits, and incentive programs top up the rate.")
+a = ActionChips(["Show the risks", "Compare with Solana"])
+s = Sources([s1])
+s1 = Source("DefiLlama yields", "https://defillama.com/yields")`;
+
+const STAT_SPARKLINE = `root = Box([s])
+s = Stats([eth, tvl, fees])
+eth = Stat("ETH", "$3,412", "+4.2% 7d", "up", [3120, 3180, 3150, 3260, 3300, 3290, 3412])
+tvl = Stat("Base TVL", "$1.8B", null, null, [1.2, 1.3, 1.45, 1.5, 1.7, 1.8], "$1.2B")
+fees = Stat("Fees 24h", "$410K", "-12%", "down", [520, 500, 470, 455, 430, 410])`;
+
+const TABLE_STATUS = `root = Box([t])
+t = Table(["Feature", "Free", "Pro", "Team"], [r1, r2, r3, r4], "Pro")
+r1 = {cells: [{value: "Price alerts"}, {value: "3", status: "partial"}, {value: "", status: "yes"}, {value: "", status: "yes"}]}
+r2 = {cells: [{value: "API access"}, {value: "", status: "no"}, {value: "10K/day", status: "yes"}, {value: "Unlimited", status: "yes"}]}
+r3 = {cells: [{value: "Copy trading"}, {value: "", status: "no"}, {value: "", status: "yes"}, {value: "", status: "yes"}]}
+r4 = {cells: [{value: "Shared wallets"}, {value: "", status: "no"}, {value: "", status: "no"}, {value: "", status: "yes"}]}`;
+
+const BAR_LIST = `root = Box([h, b])
+h = Text("Net ETH inflows, 24h", "semibold")
+b = BarList([{label: "Binance", value: 42.1, display: "$42.1M"}, {label: "Coinbase", value: 28.4, display: "$28.4M"}, {label: "OKX", value: 12.9, display: "$12.9M"}, {label: "Bybit", value: 6.2, display: "$6.2M"}, {label: "Kraken", value: 1.4, display: "$1.4M", color: "warning"}])`;
+
+const SCORECARD = `root = Box([c])
+c = Card([t, cap, b])
+t = Title("74 / 100", "lg")
+cap = Caption("Overall: moderate risk")
+b = BarList([{label: "Contract security", value: 88, display: "88", color: "success"}, {label: "Liquidity depth", value: 71, display: "71"}, {label: "Holder concentration", value: 42, display: "42", color: "warning"}, {label: "Team transparency", value: 30, display: "30", color: "danger"}])`;
+
+const COUNTDOWN = `root = Box([r])
+r = Row([a, b])
+a = Countdown("2027-03-01T00:00:00Z", "ARB unlock, 92.65M tokens")
+b = Countdown("2025-01-01T00:00:00Z", "Last cycle's unlock")`;
+
+const CHECKLIST = `root = Box([t, c])
+t = Text("Before you bridge", "semibold")
+c = Checklist(["Keep some ETH on the destination chain for gas", "Check the bridge contract on the token page", "Send a small test amount first", "Save the transaction hash"])`;
+
+const COPY_BLOCK = `root = Box([a, b])
+a = CopyBlock("pnpm add @dimensiondev/ui", "Install")
+b = CopyBlock("{\\n  \\"chainId\\": 8453,\\n  \\"rpc\\": \\"https://mainnet.base.org\\",\\n  \\"explorer\\": \\"https://basescan.org\\",\\n  \\"contracts\\": {\\n    \\"usdc\\": \\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\\",\\n    \\"weth\\": \\"0x4200000000000000000000000000000000000006\\",\\n    \\"aero\\": \\"0x940181a94A35A4569E4529A3CDfB74e38FD98631\\",\\n    \\"cbbtc\\": \\"0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf\\",\\n    \\"morpho\\": \\"0xBAa5CC21fd487B8Fcc2F632f3F4E8D37262a0842\\"\\n  },\\n  \\"blockTime\\": 2,\\n  \\"finality\\": \\"~2s soft, ~13min L1\\"\\n}", "Base network config")`;
+
 export const OPENUI_PROGRAMS = {
     headline: HEADLINE,
     textStyles: TEXT_STYLES,
@@ -382,6 +478,17 @@ export const OPENUI_PROGRAMS = {
     badgeClipped: BADGE_CLIPPED,
     gaugeRowThree: GAUGE_ROW_THREE,
     blocksInCard: BLOCKS_IN_CARD,
+    tabs: TABS,
+    collapsible: COLLAPSIBLE,
+    actionChips: ACTION_CHIPS,
+    sources: SOURCES,
+    statSparkline: STAT_SPARKLINE,
+    tableStatus: TABLE_STATUS,
+    barList: BAR_LIST,
+    scorecard: SCORECARD,
+    countdown: COUNTDOWN,
+    checklist: CHECKLIST,
+    copyBlock: COPY_BLOCK,
 } as const;
 
 /** Whole replies, as the agent streams them. */
@@ -477,6 +584,22 @@ ${fence(PROS_CONS)}`,
     blocksInCard: `NEWT is a three-day-old token, so treat every number below with care.
 
 ${fence(BLOCKS_IN_CARD)}`,
+    tabs: fence(TABS),
+    collapsible: fence(COLLAPSIBLE),
+    actionChips: fence(ACTION_CHIPS),
+    sources: `ETH ETFs had their biggest day yet.
+
+${fence(SOURCES)}`,
+    statSparkline: fence(STAT_SPARKLINE),
+    tableStatus: fence(TABLE_STATUS),
+    barList: fence(BAR_LIST),
+    scorecard: fence(SCORECARD),
+    countdown: fence(COUNTDOWN),
+    checklist: fence(CHECKLIST),
+    copyBlock: fence(COPY_BLOCK),
+    recipeCompare: `Base pays the most on stablecoins right now, with less depth behind it.
+
+${fence(RECIPE_COMPARE)}`,
     streaming: `Ethereum beat Bitcoin over the month.
 
 ${fence(COMPARISON)}

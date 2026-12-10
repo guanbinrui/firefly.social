@@ -185,6 +185,9 @@ msgstr "What are today's top Web3 and crypto news stories, and why do they matte
 msgid "No bookmarks yet"
 msgstr "No bookmarks yet"
 
+msgid "No"
+msgstr "No"
+
 msgid "Previous month"
 msgstr "Previous month"
 
@@ -585,6 +588,9 @@ msgstr "Read Vitalik's latest writing"
 msgid "Failed to load GIFs"
 msgstr "Failed to load GIFs"
 
+msgid "Minutes"
+msgstr "Minutes"
+
 msgid "Host"
 msgstr "Host"
 
@@ -944,6 +950,9 @@ msgstr "Net worth"
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
+msgid "Suggested follow-ups"
+msgstr "Suggested follow-ups"
+
 msgid "Send Solana Transaction"
 msgstr "Send Solana Transaction"
 
@@ -1178,6 +1187,9 @@ msgstr "Check the TVL of \"uni\"."
 
 msgid "Not staked"
 msgstr "Not staked"
+
+msgid "Days"
+msgstr "Days"
 
 msgid "Skill Mode"
 msgstr "Skill Mode"
@@ -1471,6 +1483,9 @@ msgstr "exit {exitCode}"
 msgid "Over the {0} limit"
 msgstr "Over the {0} limit"
 
+msgid "Yes"
+msgstr "Yes"
+
 msgid "Hide results"
 msgstr "Hide results"
 
@@ -1555,6 +1570,10 @@ msgstr[1] "# posts for {label}"
 
 msgid "Which lending protocols on Base have the largest TVL?"
 msgstr "Which lending protocols on Base have the largest TVL?"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} of {0} done"
 
 msgid "Updated {updated}"
 msgstr "Updated {updated}"
@@ -2245,6 +2264,9 @@ msgstr "Ask Question"
 msgid "It can't take new messages. Start a new chat to continue."
 msgstr "It can't take new messages. Start a new chat to continue."
 
+msgid "Seconds"
+msgstr "Seconds"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (accounts)"
 
@@ -2386,6 +2408,9 @@ msgstr "Top DEXs by volume"
 
 msgid "Rank chains by TVL"
 msgstr "Rank chains by TVL"
+
+msgid "Partly"
+msgstr "Partly"
 
 msgid "Paste an Etherscan link and get a plain-language summary."
 msgstr "Paste an Etherscan link and get a plain-language summary."
@@ -2538,6 +2563,9 @@ msgstr "Pause GIF"
 
 msgid "Could not create the share link."
 msgstr "Could not create the share link."
+
+msgid "Hours"
+msgstr "Hours"
 
 msgid "Close"
 msgstr "Close"
