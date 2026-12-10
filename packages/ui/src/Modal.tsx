@@ -22,7 +22,8 @@ export interface ModalProps {
     title?: ReactNode;
     /** Rendered at the right end of the title bar. */
     titleActions?: ReactNode;
-    enableClose?: boolean;
+    /** See `ModalTitle`: close shows from md up, `'escape'` hides it everywhere. */
+    enableClose?: boolean | 'escape';
     enableBack?: boolean;
     enableBackdrop?: boolean;
     /**
@@ -169,6 +170,7 @@ export const Modal = memo(function Modal({
                                                 actions={titleActions}
                                                 enableClose={enableClose}
                                                 enableBack={enableBack}
+                                                sheetClose={disableBackdropClose}
                                                 onClose={onClose}
                                                 onBack={onBack}
                                                 className={titleClassName}

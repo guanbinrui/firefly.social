@@ -293,6 +293,9 @@ msgstr "@{0} を報告"
 msgid "Muted"
 msgstr "ミュート済み"
 
+msgid "Failed to reset your computer."
+msgstr "コンピューターのリセットに失敗しました。"
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "直近1時間の取引件数と過去1日の1時間あたり平均との比較"
 
@@ -686,6 +689,9 @@ msgstr "X で @{handle} のフォローに失敗しました。"
 msgid "The sign-in with X did not complete."
 msgstr "Xでのサインインが完了しませんでした。"
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "新しいコンピューターに置き換えます。ディスクの空きがない場合に有効です。すべてのファイルとインストール済みのソフトウェアは削除されます。"
+
 msgid "Comment on X always"
 msgstr "Xに常にコメントする"
 
@@ -971,6 +977,9 @@ msgstr "メッセージに署名"
 msgid "The token can be bought."
 msgstr "このトークンは購入可能です。"
 
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "コンピューターはすべてのチャットで共有されます。30 日間使用しないと消去されるため、重要なファイルはファイルライブラリに保存してください。"
+
 msgid "Failed to like swap."
 msgstr "スワップへのいいねに失敗しました。"
 
@@ -1252,9 +1261,6 @@ msgstr "このイベントは終了しました。<0/>次のイベントをお�
 msgid "Edit TP/SL"
 msgstr "TP/SLを編集"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "入力したメールアドレスが無効です"
-
 msgid "Interests"
 msgstr "興味"
 
@@ -1401,6 +1407,9 @@ msgstr "流動性"
 
 msgid "Name"
 msgstr "名前"
+
+msgid "Restart"
+msgstr "再起動"
 
 msgid "Checking risk"
 msgstr "リスクを確認中"
@@ -1787,6 +1796,9 @@ msgstr "両チームがドラゴンを討伐"
 msgid "Won"
 msgstr "勝利"
 
+msgid "Computer"
+msgstr "コンピューター"
+
 msgid "Redeem code"
 msgstr "引き換えコード"
 
@@ -1837,9 +1849,6 @@ msgstr "{0} 上の Firefly ウォレットでトークンのアローワンス�
 
 msgid "US Spot BTC ETF Flows"
 msgstr "米国現物 BTC ETF の資金フロー"
-
-msgid "Add your Email"
-msgstr "メールアドレスを追加"
 
 msgid "Connected accounts"
 msgstr "接続済みアカウント"
@@ -2659,6 +2668,9 @@ msgstr "数量"
 msgid "Block"
 msgstr "ブロック"
 
+msgid "Restart computer?"
+msgstr "コンピューターを再起動しますか？"
+
 msgid "{token} at {price}"
 msgstr "{token}、約定価格 {price}"
 
@@ -2781,6 +2793,9 @@ msgstr "メモリを Markdown ファイルの .zip としてダウンロード�
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
+
+msgid "Rebuild"
+msgstr "再構築"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "両チーム得点 - 前半"
@@ -2909,6 +2924,9 @@ msgstr "匿名"
 
 msgid "Only club members can reply to this post."
 msgstr "クラブメンバーのみがこの投稿に返信できます。"
+
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "{email} にコードを送信しました。届くまで最大1分ほどかかる場合があります。見つからない場合は迷惑メールフォルダをご確認ください。"
 
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
@@ -3550,6 +3568,9 @@ msgstr "{savedAt} に保存"
 msgid "GIF by @{handle}"
 msgstr ""
 
+msgid "Change email"
+msgstr "メールアドレスを変更"
+
 msgid "Theme"
 msgstr "テーマ"
 
@@ -3720,9 +3741,6 @@ msgstr "Firefly ウォレットでのログインに失敗しました。"
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "入力したパスワードが一致しません。もう一度お試しください。"
 
-msgid "One-time passcode sent to you"
-msgstr "ワンタイムパスコードを送信しました"
-
 msgid "Failed to show more."
 msgstr "さらに表示できませんでした。"
 
@@ -3821,6 +3839,9 @@ msgstr "勝上"
 
 msgid "Exploring 1 source"
 msgstr "1 件のソースを探索中"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"コンピューター上のすべてのファイルとインストール済みのソフトウェアは完全に削除され、実行中のタスクは停止されます。必要なものは先にファイルライブラリに保存してください。"
 
 msgid "Full"
 msgstr "フル"
@@ -4770,6 +4791,9 @@ msgstr "トレンドのプロジェクトはありません"
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
 
+msgid "6-digit code"
+msgstr "6桁のコード"
+
 msgid "Opening Firefly Wallet"
 msgstr "Firefly ウォレットを開いています"
 
@@ -4924,6 +4948,9 @@ msgstr "あなたの予測にいいね"
 
 msgid "Trading History"
 msgstr "取引履歴"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "name@example.com のような有効なメールアドレスを入力してください"
 
 msgid "Loading account data…"
 msgstr "アカウントデータを読み込み中…"
@@ -5135,6 +5162,9 @@ msgstr "バランス"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} をフォローできませんでした。"
+
+msgid "Computer restarted"
+msgstr "コンピューターを再起動しました"
 
 msgid "<0/> Loading"
 msgstr "<0/> 読み込み中"
@@ -5625,6 +5655,9 @@ msgstr "金融犯罪は関与していません。"
 msgid "OKX API FAQ"
 msgstr "OKX API よくある質問"
 
+msgid "Resend code"
+msgstr "コードを再送信"
+
 msgid "New skill"
 msgstr "新しいスキル"
 
@@ -5762,6 +5795,9 @@ msgstr "アカウントまたはアプリパスワード"
 msgid "Total amount shared among all winners"
 msgstr "全当選者で共有する総額"
 
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "実行中のタスクは中断されます。ファイルは保持されます。"
+
 msgid "Post details"
 msgstr "投稿詳細"
 
@@ -5813,9 +5849,6 @@ msgstr "流通供給量 = 総供給量と仮定（ロック分を含み、バー
 
 msgid "Date"
 msgstr "日付"
-
-msgid "Resend"
-msgstr "再送信"
 
 msgid "Schedule Post"
 msgstr "投稿を予約"
@@ -5935,6 +5968,9 @@ msgstr "総額を入力"
 
 msgid "Set"
 msgstr "設定"
+
+msgid "Add Google or Email"
+msgstr "Google またはメールを追加"
 
 msgid "This address is already verified"
 msgstr "このアドレスは既に認証済みです"
@@ -6460,9 +6496,6 @@ msgstr "インヒビターハンディキャップ"
 msgid "No price history yet"
 msgstr "価格履歴はまだありません"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "申し訳ありません。入力したパスコードは無効です"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6524,6 +6557,9 @@ msgstr "スキルをインストール"
 msgid "ALL"
 msgstr "すべて"
 
+msgid "Send code"
+msgstr "コードを送信"
+
 msgid "About Mark"
 msgstr "マーク価格について"
 
@@ -6546,6 +6582,9 @@ msgstr "プレビューを読み込めませんでした"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "この Bluesky アカウントは既に別の Firefly アカウントにリンクされています。"
+
+msgid "Computer rebuilt"
+msgstr "コンピューターを再構築しました"
 
 msgid "Failed to send tip."
 msgstr "チップの送信に失敗しました。"
@@ -6822,6 +6861,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "有効期限 {expiresLabel}"
+
+msgid "Can't reset your computer right now. Try again later."
+msgstr "現在コンピューターをリセットできません。しばらくしてからもう一度お試しください。"
 
 msgid "Connect an account"
 msgstr "アカウントを連携"
@@ -7154,6 +7196,9 @@ msgstr "まだメンションはありません"
 msgid "Final review"
 msgstr "最終レビュー"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "{secondsLeft}秒後に再送信"
+
 msgid "Failed to unhide token."
 msgstr "トークンの非表示を解除できませんでした。"
 
@@ -7410,6 +7455,9 @@ msgstr "返信を投稿"
 msgid "Final"
 msgstr "決勝"
 
+msgid "Rebuild computer?"
+msgstr "コンピューターを再構築しますか？"
+
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
 
@@ -7430,9 +7478,6 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "オーナーは各指定アドレスに異なる税率を設定できます。"
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "{sentTo} に送信しました。届くまで最大 1 分ほどかかる場合があります。見当たらない場合は迷惑メールフォルダを確認してください。"
 
 msgid "Game Winner"
 msgstr "ゲームの勝者"
@@ -7895,6 +7940,9 @@ msgstr "トーン"
 msgid "Pending"
 msgstr "保留中"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "動かなくなったコンピューターを復旧します。実行中のタスクは中断され、ファイルは保持されます。"
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "作者がフォローしている人のみがこの投稿にコメントできます。"
 
@@ -7960,6 +8008,9 @@ msgstr "合計ゲーム"
 
 msgid "Successfully bound Lens manager."
 msgstr "Lens マネージャーのバインドに成功しました。"
+
+msgid "Enter the 6-digit code from the email"
+msgstr "メールに記載された6桁のコードを入力してください"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "入力 {input} · 出力 {output} · キャッシュ {cached}"
@@ -8192,6 +8243,9 @@ msgstr "良い回答"
 
 msgid "Ask about this token"
 msgstr "このトークンについて質問"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "まだコンピューターがありません。リセットする必要はありません。"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"

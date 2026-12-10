@@ -293,6 +293,9 @@ msgstr "@{0} 신고"
 msgid "Muted"
 msgstr "숨겨짐"
 
+msgid "Failed to reset your computer."
+msgstr "컴퓨터를 초기화하지 못했습니다."
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "최근 1시간 체결 건수와 지난 하루 시간당 평균의 비교"
 
@@ -686,6 +689,9 @@ msgstr "X에서 @{handle} 팔로우에 실패했습니다."
 msgid "The sign-in with X did not complete."
 msgstr "X 로그인이 완료되지 않았습니다."
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "새 컴퓨터로 교체합니다. 디스크가 가득 찼을 때 사용하세요. 모든 파일과 설치된 소프트웨어가 삭제됩니다."
+
 msgid "Comment on X always"
 msgstr "X에 항상 댓글 달기"
 
@@ -971,6 +977,9 @@ msgstr "메시지 서명"
 msgid "The token can be bought."
 msgstr "이 토큰은 구매할 수 있습니다."
 
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "컴퓨터는 모든 채팅에서 공유됩니다. 30일 동안 사용하지 않으면 비워지므로 중요한 파일은 파일 라이브러리에 보관하세요."
+
 msgid "Failed to like swap."
 msgstr "스왑 좋아요에 실패했습니다."
 
@@ -1252,9 +1261,6 @@ msgstr "이 이벤트가 종료되었습니다.<0/>다음 이벤트를 기대해
 msgid "Edit TP/SL"
 msgstr "TP/SL 수정"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "죄송합니다. 입력하신 이메일이 유효하지 않습니다"
-
 msgid "Interests"
 msgstr "관심사"
 
@@ -1401,6 +1407,9 @@ msgstr "유동성"
 
 msgid "Name"
 msgstr "이름"
+
+msgid "Restart"
+msgstr "다시 시작"
 
 msgid "Checking risk"
 msgstr "위험 확인 중"
@@ -1787,6 +1796,9 @@ msgstr "양 팀 드래곤 처치"
 msgid "Won"
 msgstr "승리"
 
+msgid "Computer"
+msgstr "컴퓨터"
+
 msgid "Redeem code"
 msgstr "코드 사용"
 
@@ -1837,9 +1849,6 @@ msgstr "{0}의 Firefly 지갑에서 토큰 허용량을 승인하고 이 트랜�
 
 msgid "US Spot BTC ETF Flows"
 msgstr "미국 현물 BTC ETF 자금 흐름"
-
-msgid "Add your Email"
-msgstr "이메일 추가"
 
 msgid "Connected accounts"
 msgstr "연결된 계정"
@@ -2659,6 +2668,9 @@ msgstr "수량"
 msgid "Block"
 msgstr "블록"
 
+msgid "Restart computer?"
+msgstr "컴퓨터를 다시 시작할까요?"
+
 msgid "{token} at {price}"
 msgstr "{token}, 체결가 {price}"
 
@@ -2781,6 +2793,9 @@ msgstr "메모리를 Markdown 파일 .zip으로 다운로드합니다."
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
+
+msgid "Rebuild"
+msgstr "재구성"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "양 팀 득점 - 전반"
@@ -2909,6 +2924,9 @@ msgstr "익명"
 
 msgid "Only club members can reply to this post."
 msgstr "클럽 회원만 이 게시물에 답글을 달 수 있습니다."
+
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "{email}(으)로 코드를 보냈습니다. 도착까지 최대 1분이 걸릴 수 있으며, 보이지 않으면 스팸함을 확인하세요."
 
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
@@ -3550,6 +3568,9 @@ msgstr "{savedAt}에 저장됨"
 msgid "GIF by @{handle}"
 msgstr ""
 
+msgid "Change email"
+msgstr "이메일 변경"
+
 msgid "Theme"
 msgstr "테마"
 
@@ -3720,9 +3741,6 @@ msgstr "Firefly 지갑으로 로그인하지 못했습니다."
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "입력한 비밀번호가 일치하지 않습니다. 다시 시도해 주세요."
 
-msgid "One-time passcode sent to you"
-msgstr "일회용 인증 코드가 전송되었습니다"
-
 msgid "Failed to show more."
 msgstr "더 보기에 실패했습니다."
 
@@ -3821,6 +3839,9 @@ msgstr "진출"
 
 msgid "Exploring 1 source"
 msgstr "소스 1개 탐색 중"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"컴퓨터의 모든 파일과 설치된 소프트웨어가 영구적으로 삭제되고 실행 중인 작업이 중지됩니다. 필요한 항목은 먼저 파일 라이브러리에 저장하세요."
 
 msgid "Full"
 msgstr "전체"
@@ -4770,6 +4791,9 @@ msgstr "트렌딩 프로젝트가 없어요"
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
 
+msgid "6-digit code"
+msgstr "6자리 코드"
+
 msgid "Opening Firefly Wallet"
 msgstr "Firefly 지갑 여는 중"
 
@@ -4924,6 +4948,9 @@ msgstr "회원님의 예측에 좋아요"
 
 msgid "Trading History"
 msgstr "거래 내역"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "name@example.com 형식의 올바른 이메일 주소를 입력하세요"
 
 msgid "Loading account data…"
 msgstr "계정 데이터를 불러오는 중…"
@@ -5135,6 +5162,9 @@ msgstr "균형"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님을 팔로우하지 못했습니다."
+
+msgid "Computer restarted"
+msgstr "컴퓨터를 다시 시작했습니다"
 
 msgid "<0/> Loading"
 msgstr "<0/> 로딩 중"
@@ -5625,6 +5655,9 @@ msgstr "금융 범죄가 관련되어 있지 않습니다."
 msgid "OKX API FAQ"
 msgstr "OKX API 자주 묻는 질문"
 
+msgid "Resend code"
+msgstr "코드 재전송"
+
 msgid "New skill"
 msgstr "새 스킬"
 
@@ -5762,6 +5795,9 @@ msgstr "계정 또는 앱 비밀번호"
 msgid "Total amount shared among all winners"
 msgstr "모든 수령자가 나눠 가질 총 금액"
 
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "실행 중인 작업이 중단됩니다. 파일은 유지됩니다."
+
 msgid "Post details"
 msgstr "게시물 상세"
 
@@ -5813,9 +5849,6 @@ msgstr "유통 공급량 = 총 공급량(잠금 포함, 소각 제외)으로 가
 
 msgid "Date"
 msgstr "날짜"
-
-msgid "Resend"
-msgstr "다시 보내기"
 
 msgid "Schedule Post"
 msgstr "게시물 예약"
@@ -5935,6 +5968,9 @@ msgstr "총 금액 입력"
 
 msgid "Set"
 msgstr "설정"
+
+msgid "Add Google or Email"
+msgstr "Google 또는 이메일 추가"
 
 msgid "This address is already verified"
 msgstr "이 주소는 이미 인증되었습니다"
@@ -6460,9 +6496,6 @@ msgstr "억제기 핸디캡"
 msgid "No price history yet"
 msgstr "아직 가격 기록이 없어요"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "죄송합니다. 입력한 인증 코드가 유효하지 않습니다"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6524,6 +6557,9 @@ msgstr "스킬 설치"
 msgid "ALL"
 msgstr "전체"
 
+msgid "Send code"
+msgstr "코드 보내기"
+
 msgid "About Mark"
 msgstr "마크 가격 안내"
 
@@ -6546,6 +6582,9 @@ msgstr "미리보기를 불러오지 못했습니다"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "이 Bluesky 계정은 이미 다른 Firefly 계정에 연결되어 있습니다."
+
+msgid "Computer rebuilt"
+msgstr "컴퓨터를 재구성했습니다"
 
 msgid "Failed to send tip."
 msgstr "팁 전송에 실패했습니다."
@@ -6822,6 +6861,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "{expiresLabel}에 만료"
+
+msgid "Can't reset your computer right now. Try again later."
+msgstr "지금은 컴퓨터를 초기화할 수 없습니다. 잠시 후 다시 시도하세요."
 
 msgid "Connect an account"
 msgstr "계정 연결"
@@ -7154,6 +7196,9 @@ msgstr "아직 멘션이 없습니다"
 msgid "Final review"
 msgstr "최종 검토"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "{secondsLeft}초 후 재전송"
+
 msgid "Failed to unhide token."
 msgstr "토큰 숨김을 해제하지 못했습니다."
 
@@ -7410,6 +7455,9 @@ msgstr "답글 게시"
 msgid "Final"
 msgstr "결승"
 
+msgid "Rebuild computer?"
+msgstr "컴퓨터를 재구성할까요?"
+
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니다."
 
@@ -7430,9 +7478,6 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "소유자는 지정된 각 주소에 다른 세율을 설정할 수 있습니다."
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "{sentTo}(으)로 보냈어요. 도착하기까지 최대 1분 정도 걸릴 수 있어요. 보이지 않으면 스팸함을 확인해 주세요."
 
 msgid "Game Winner"
 msgstr "게임 승자"
@@ -7895,6 +7940,9 @@ msgstr "어조"
 msgid "Pending"
 msgstr "대기 중"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "멈춘 컴퓨터를 복구합니다. 실행 중인 작업은 중단되고 파일은 유지됩니다."
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "작성자가 팔로우한 사람만 이 게시물에 댓글을 달 수 있습니다."
 
@@ -7960,6 +8008,9 @@ msgstr "총 게임"
 
 msgid "Successfully bound Lens manager."
 msgstr "Lens 매니저가 연결되었습니다."
+
+msgid "Enter the 6-digit code from the email"
+msgstr "이메일로 받은 6자리 코드를 입력하세요"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "입력 {input} · 출력 {output} · 캐시 {cached}"
@@ -8192,6 +8243,9 @@ msgstr "좋은 응답"
 
 msgid "Ask about this token"
 msgstr "이 토큰에 대해 질문하기"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "아직 컴퓨터가 없습니다. 초기화할 필요가 없습니다."
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."

@@ -293,6 +293,9 @@ msgstr "檢舉 @{0}"
 msgid "Muted"
 msgstr "已隱藏"
 
+msgid "Failed to reset your computer."
+msgstr "重置電腦失敗。"
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "最近一小時成交筆數與過去一天每小時平均值的對比"
 
@@ -686,6 +689,9 @@ msgstr "在 X 上追蹤 @{handle} 失敗。"
 msgid "The sign-in with X did not complete."
 msgstr "X 登入未完成。"
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "換一台全新的電腦，可解決磁碟已滿。所有檔案和安裝的軟體都會被刪除。"
+
 msgid "Comment on X always"
 msgstr "始終在 X 上留言"
 
@@ -971,6 +977,9 @@ msgstr "簽署訊息"
 msgid "The token can be bought."
 msgstr "該代幣可購買。"
 
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "電腦由你的所有對話共用；30 天不使用會被清空，重要檔案請存到檔案庫。"
+
 msgid "Failed to like swap."
 msgstr "按赞失敗。"
 
@@ -1252,9 +1261,6 @@ msgstr "此活動已結束。<0/>敬請期待後續動向！"
 msgid "Edit TP/SL"
 msgstr "編輯 TP/SL"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "抱歉，您輸入的電子郵件無效"
-
 msgid "Interests"
 msgstr "興趣"
 
@@ -1401,6 +1407,9 @@ msgstr "流動性"
 
 msgid "Name"
 msgstr "名稱"
+
+msgid "Restart"
+msgstr "重新啟動"
 
 msgid "Checking risk"
 msgstr "正在檢查風險"
@@ -1787,6 +1796,9 @@ msgstr "雙方均擊殺小龍"
 msgid "Won"
 msgstr "獲勝"
 
+msgid "Computer"
+msgstr "電腦"
+
 msgid "Redeem code"
 msgstr "兌換碼"
 
@@ -1837,9 +1849,6 @@ msgstr "透過 {0} 上的 Firefly 錢包授權代幣額度並傳送此交易？"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "美國現貨 BTC ETF 資金流"
-
-msgid "Add your Email"
-msgstr "新增電子郵件"
 
 msgid "Connected accounts"
 msgstr "已綁定的帳號"
@@ -2659,6 +2668,9 @@ msgstr "數量"
 msgid "Block"
 msgstr "區塊"
 
+msgid "Restart computer?"
+msgstr "重新啟動電腦？"
+
 msgid "{token} at {price}"
 msgstr "{token}，成交價 {price}"
 
@@ -2781,6 +2793,9 @@ msgstr "將你的記憶下載為 Markdown 檔案的 .zip 壓縮包。"
 
 msgid "Connect Wallet"
 msgstr "連接錢包"
+
+msgid "Rebuild"
+msgstr "重建"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "雙方球隊均得分 - 上半場"
@@ -2909,6 +2924,9 @@ msgstr "匿名"
 
 msgid "Only club members can reply to this post."
 msgstr "只有群組成員才能回覆此貼文。"
+
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "我們已向 {email} 傳送驗證碼。最多可能需要一分鐘送達；如果沒有收到，請檢查垃圾郵件資料夾。"
 
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
@@ -3550,6 +3568,9 @@ msgstr "儲存於 {savedAt}"
 msgid "GIF by @{handle}"
 msgstr ""
 
+msgid "Change email"
+msgstr "更換電子郵件"
+
 msgid "Theme"
 msgstr "主題"
 
@@ -3720,9 +3741,6 @@ msgstr "透過Firefly錢包登入失敗。"
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "密碼錯誤，請重試。"
 
-msgid "One-time passcode sent to you"
-msgstr "已向您發送一次性驗證碼"
-
 msgid "Failed to show more."
 msgstr "顯示更多內容失敗。"
 
@@ -3821,6 +3839,9 @@ msgstr "晉級"
 
 msgid "Exploring 1 source"
 msgstr "正在探索 1 個來源"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"電腦上的所有檔案和安裝的軟體都會被永久刪除，正在執行的任務也會被中斷。請先把需要的檔案存到檔案庫。"
 
 msgid "Full"
 msgstr "完整的"
@@ -4770,6 +4791,9 @@ msgstr "暫無熱門項目"
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
 
+msgid "6-digit code"
+msgstr "6 位數驗證碼"
+
 msgid "Opening Firefly Wallet"
 msgstr "正在開啟 Firefly 錢包"
 
@@ -4924,6 +4948,9 @@ msgstr "喜歡您的預測"
 
 msgid "Trading History"
 msgstr "交易記錄"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "請輸入有效的電子郵件地址，例如 name@example.com"
 
 msgid "Loading account data…"
 msgstr "正在載入帳戶資料…"
@@ -5135,6 +5162,9 @@ msgstr "均衡"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上追蹤 {displayName} 失敗。"
+
+msgid "Computer restarted"
+msgstr "電腦已重新啟動"
 
 msgid "<0/> Loading"
 msgstr "<0/> 載入中"
@@ -5625,6 +5655,9 @@ msgstr "未涉及金融犯罪"
 msgid "OKX API FAQ"
 msgstr "OKX API 常見問題"
 
+msgid "Resend code"
+msgstr "重新傳送驗證碼"
+
 msgid "New skill"
 msgstr "新增技能"
 
@@ -5762,6 +5795,9 @@ msgstr "帳號或應用程式密碼"
 msgid "Total amount shared among all winners"
 msgstr "所有獲獎者共享的總數額"
 
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "正在執行的任務會被中斷，檔案會保留。"
+
 msgid "Post details"
 msgstr "貼文詳情"
 
@@ -5813,9 +5849,6 @@ msgstr "假設流通量 = 總量（含鎖定部分，不含銷毀部分）"
 
 msgid "Date"
 msgstr "日期"
-
-msgid "Resend"
-msgstr "重新發布"
 
 msgid "Schedule Post"
 msgstr "預約貼文"
@@ -5935,6 +5968,9 @@ msgstr "輸入總數額"
 
 msgid "Set"
 msgstr "設定"
+
+msgid "Add Google or Email"
+msgstr "新增 Google 或電子郵件"
 
 msgid "This address is already verified"
 msgstr "此地址已驗證"
@@ -6460,9 +6496,6 @@ msgstr "抑制器讓分"
 msgid "No price history yet"
 msgstr "暫無價格歷史"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "抱歉，您輸入的驗證碼無效"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6524,6 +6557,9 @@ msgstr "安裝技能"
 msgid "ALL"
 msgstr "全部"
 
+msgid "Send code"
+msgstr "傳送驗證碼"
+
 msgid "About Mark"
 msgstr "關於標記價格"
 
@@ -6546,6 +6582,9 @@ msgstr "無法載入預覽"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "此 Bluesky 帳戶已連結至另一個 Firefly 帳戶。"
+
+msgid "Computer rebuilt"
+msgstr "電腦已重建"
 
 msgid "Failed to send tip."
 msgstr "打賞失敗。"
@@ -6822,6 +6861,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "將於 {expiresLabel} 過期"
+
+msgid "Can't reset your computer right now. Try again later."
+msgstr "暫時無法重置，請稍後再試。"
 
 msgid "Connect an account"
 msgstr "連結帳號"
@@ -7154,6 +7196,9 @@ msgstr "暫無提及"
 msgid "Final review"
 msgstr "最終審核"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "{secondsLeft} 秒後重新傳送"
+
 msgid "Failed to unhide token."
 msgstr "取消隱藏代幣失敗。"
 
@@ -7410,6 +7455,9 @@ msgstr "發布你的留言"
 msgid "Final"
 msgstr "決賽"
 
+msgid "Rebuild computer?"
+msgstr "重建電腦？"
+
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "您需要連接您的 {sourceName} 帳號才可使用此功能。"
 
@@ -7430,9 +7478,6 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "擁有者可以為每個指定地址設定不同的稅率。"
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "已傳送至 {sentTo}。郵件最多可能需要一分鐘才能送達；如未收到，請檢查垃圾郵件。"
 
 msgid "Game Winner"
 msgstr "單局勝者"
@@ -7895,6 +7940,9 @@ msgstr "語氣"
 msgid "Pending"
 msgstr "待定中"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "電腦卡住時使用。正在執行的任務會被中斷，檔案會保留。"
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "只有作者追蹤的人才能回覆此貼文。"
 
@@ -7960,6 +8008,9 @@ msgstr "總局數"
 
 msgid "Successfully bound Lens manager."
 msgstr "已成功綁定 Lens 管理器。"
+
+msgid "Enter the 6-digit code from the email"
+msgstr "請輸入郵件中的 6 位數驗證碼"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "輸入 {input} · 輸出 {output} · 快取 {cached}"
@@ -8192,6 +8243,9 @@ msgstr "回答很好"
 
 msgid "Ask about this token"
 msgstr "詢問這個代幣"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "你還沒有電腦，無需重置。"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合約擁有者對交易冷卻時間有限制。"

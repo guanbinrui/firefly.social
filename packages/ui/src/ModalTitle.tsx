@@ -10,6 +10,9 @@ import { DialogTitle } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, use, useLayoutEffect } from 'react';
 
+/** Hidden while inside a ModalPanel below md, i.e. while the modal is a bottom sheet. */
+const SHEET_HIDDEN = 'max-md:[[data-slot=modal-panel]_&]:hidden';
+
 const LEADING_GLYPH_CLASS_NAME =
     'absolute inset-0 size-full transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none';
 
@@ -48,7 +51,13 @@ export interface ModalTitleProps {
     actions?: ReactNode;
     /** Lets `actions` grow past the 32px slot, for more than one button. */
     wideActions?: boolean;
-    enableClose?: boolean;
+    /**
+     * Inside a `ModalPanel`, close hides below md: the bottom sheet closes from its backdrop instead.
+     * `'escape'` shows no close button at all, for a dialog whose own buttons close it; Escape still does.
+     */
+    enableClose?: boolean | 'escape';
+    /** Keep close on the bottom sheet too, for a modal whose backdrop does not close it. */
+    sheetClose?: boolean;
     enableBack?: boolean;
     buttonDisabled?: boolean;
     onBack?: () => void;
@@ -63,11 +72,16 @@ export const ModalTitle = memo(function ModalTitle({
     wideActions = false,
     enableClose = true,
     enableBack = false,
+    sheetClose = false,
     buttonDisabled = false,
     onBack,
     onClose,
 }: ModalTitleProps) {
     const { t } = useLingui();
+    const showClose = enableClose === true;
+    const hasLeading = showClose || enableBack;
+    // Close (not back) gives way to the backdrop while a ModalPanel is a bottom sheet (below md).
+    const leadingHiddenOnSheet = showClose && !sheetClose;
 
     // Escape in the enclosing Modal does what the visible button does.
     const escapeActionRef = use(ModalEscapeContext);
@@ -87,22 +101,26 @@ export const ModalTitle = memo(function ModalTitle({
             className={cn('flex w-full items-center justify-center gap-2 rounded-t-xl p-4', className)}
         >
             {/* One button for both roles: swapping two buttons would drop keyboard focus on every step. */}
-            {enableClose || enableBack ? (
+            {hasLeading ? (
                 <IconButton
                     icon={LeadingIcon}
-                    label={enableClose ? t`Close` : t`Back`}
+                    label={showClose ? t`Close` : t`Back`}
                     size="lg"
                     disabled={buttonDisabled}
-                    data-leading={enableClose ? 'close' : 'back'}
-                    onClick={() => (enableClose ? onClose?.() : onBack?.())}
-                    className="group/leading text-main"
+                    data-leading={showClose ? 'close' : 'back'}
+                    onClick={() => (showClose ? onClose?.() : onBack?.())}
+                    className={cn('group/leading text-main', { [SHEET_HIDDEN]: leadingHiddenOnSheet })}
                 />
             ) : null}
             <div className="text-main h-6 min-w-0 shrink grow basis-0 text-center text-lg font-bold leading-snug">
                 {title ?? children}
             </div>
-            {actions || enableClose || enableBack ? (
-                <div className={cn('flex shrink-0 items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8')}>
+            {actions || hasLeading ? (
+                <div
+                    className={cn('flex shrink-0 items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8', {
+                        [SHEET_HIDDEN]: leadingHiddenOnSheet && !actions,
+                    })}
+                >
                     {actions}
                 </div>
             ) : null}

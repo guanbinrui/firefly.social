@@ -297,6 +297,9 @@ msgstr "Denunciar a @{0}"
 msgid "Muted"
 msgstr "Silenciado"
 
+msgid "Failed to reset your computer."
+msgstr "No se pudo restablecer tu ordenador."
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "Operaciones de la última hora frente al promedio por hora del último día"
 
@@ -691,6 +694,9 @@ msgstr "No se pudo seguir a @{handle} en X."
 msgid "The sign-in with X did not complete."
 msgstr "El inicio de sesión con X no se completó."
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "Lo sustituye por un ordenador nuevo. Libera un disco lleno; se eliminan todos los archivos y el software instalado."
+
 msgid "Comment on X always"
 msgstr "Comentar siempre en X"
 
@@ -978,6 +984,9 @@ msgstr "Firmar un mensaje"
 msgid "The token can be bought."
 msgstr "El token se puede comprar."
 
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "Todos tus chats comparten tu ordenador. Se vacía tras 30 días sin uso, así que guarda los archivos importantes en la biblioteca de archivos."
+
 msgid "Failed to like swap."
 msgstr "No se pudo dar Me gusta al intercambio."
 
@@ -1259,9 +1268,6 @@ msgstr "Este evento ha terminado.<0/>¡Mantente atento a lo que sigue!"
 msgid "Edit TP/SL"
 msgstr "Editar TP/SL"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "Lo sentimos, el correo electrónico que ingresaste no es válido"
-
 msgid "Interests"
 msgstr "Intereses"
 
@@ -1410,6 +1416,9 @@ msgstr "Liquidez"
 
 msgid "Name"
 msgstr "Nombre"
+
+msgid "Restart"
+msgstr "Reiniciar"
 
 msgid "Checking risk"
 msgstr "Comprobando riesgo"
@@ -1797,6 +1806,9 @@ msgstr "Ambos Equipos Matan al Dragón"
 msgid "Won"
 msgstr "Ganado"
 
+msgid "Computer"
+msgstr "Ordenador"
+
 msgid "Redeem code"
 msgstr "Código de canje"
 
@@ -1847,9 +1859,6 @@ msgstr "¿Aprobar la autorización del token y enviar esta transacción desde tu
 
 msgid "US Spot BTC ETF Flows"
 msgstr "Flujos de ETF spot de BTC en EE. UU."
-
-msgid "Add your Email"
-msgstr "Añade tu correo electrónico"
 
 msgid "Connected accounts"
 msgstr "Cuentas conectadas"
@@ -2671,6 +2680,9 @@ msgstr "Tamaño"
 msgid "Block"
 msgstr "Bloque"
 
+msgid "Restart computer?"
+msgstr "¿Reiniciar el ordenador?"
+
 msgid "{token} at {price}"
 msgstr "{token} a {price}"
 
@@ -2793,6 +2805,9 @@ msgstr "Descarga tu memoria como un .zip de archivos Markdown."
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
+
+msgid "Rebuild"
+msgstr "Reconstruir"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "Ambos equipos marcan - 1.ª parte"
@@ -2922,6 +2937,9 @@ msgstr "Anónimo"
 
 msgid "Only club members can reply to this post."
 msgstr "Solo los miembros del club pueden responder a esta publicación."
+
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "Enviamos un código a {email}. Puede tardar hasta un minuto en llegar; si no lo ves, revisa la carpeta de spam."
 
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
@@ -3566,6 +3584,9 @@ msgstr "Guardada el {savedAt}"
 msgid "GIF by @{handle}"
 msgstr ""
 
+msgid "Change email"
+msgstr "Cambiar correo"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -3737,9 +3758,6 @@ msgstr "No se pudo iniciar sesión con Firefly Wallet."
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "Las contraseñas que ingresaste no coinciden. Por favor, inténtalo de nuevo."
 
-msgid "One-time passcode sent to you"
-msgstr "Código de un solo uso enviado a usted"
-
 msgid "Failed to show more."
 msgstr "No se pudo mostrar más."
 
@@ -3839,6 +3857,9 @@ msgstr "Av."
 
 msgid "Exploring 1 source"
 msgstr "Explorando 1 fuente"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"Todos los archivos y el software instalado en tu ordenador se eliminarán de forma permanente y las tareas en curso se detendrán. Guarda primero lo que necesites en la biblioteca de archivos."
 
 msgid "Full"
 msgstr "Completo"
@@ -4795,6 +4816,9 @@ msgstr "No hay proyectos en tendencia"
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
 
+msgid "6-digit code"
+msgstr "Código de 6 dígitos"
+
 msgid "Opening Firefly Wallet"
 msgstr "Abriendo Cartera Firefly"
 
@@ -4950,6 +4974,9 @@ msgstr "Les gusta tu predicción"
 
 msgid "Trading History"
 msgstr "Historial de operaciones"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "Introduce un correo válido, como name@example.com"
 
 msgid "Loading account data…"
 msgstr "Cargando datos de la cuenta…"
@@ -5164,6 +5191,9 @@ msgstr "Equilibrado"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "No se pudo seguir a {displayName} en {sourceName}."
+
+msgid "Computer restarted"
+msgstr "Ordenador reiniciado"
 
 msgid "<0/> Loading"
 msgstr "<0/> Cargando"
@@ -5658,6 +5688,9 @@ msgstr "No hay delitos financieros involucrados."
 msgid "OKX API FAQ"
 msgstr "Preguntas frecuentes sobre la API de OKX"
 
+msgid "Resend code"
+msgstr "Reenviar código"
+
 msgid "New skill"
 msgstr "Nueva habilidad"
 
@@ -5795,6 +5828,9 @@ msgstr "Contraseña de la cuenta o de la aplicación"
 msgid "Total amount shared among all winners"
 msgstr "Cantidad total compartida entre todos los ganadores"
 
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "Las tareas en curso se detendrán. Tus archivos se conservan."
+
 msgid "Post details"
 msgstr "Detalles de la publicación"
 
@@ -5846,9 +5882,6 @@ msgstr "Suponiendo oferta en circulación = oferta total (incluye bloqueadas, ex
 
 msgid "Date"
 msgstr "Fecha"
-
-msgid "Resend"
-msgstr "Reenviar"
 
 msgid "Schedule Post"
 msgstr "Programar Publicación"
@@ -5968,6 +6001,9 @@ msgstr "Ingrese Monto Total"
 
 msgid "Set"
 msgstr "Establecer"
+
+msgid "Add Google or Email"
+msgstr "Añade Google o un correo"
 
 msgid "This address is already verified"
 msgstr "Esta dirección ya está verificada"
@@ -6497,9 +6533,6 @@ msgstr "Hándicap de inhibidores"
 msgid "No price history yet"
 msgstr "Aún no hay historial de precios"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "Lo sentimos, el código que ingresaste no es válido"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6561,6 +6594,9 @@ msgstr "Instalar habilidad"
 msgid "ALL"
 msgstr "TODOS"
 
+msgid "Send code"
+msgstr "Enviar código"
+
 msgid "About Mark"
 msgstr "Acerca del precio de marca"
 
@@ -6584,6 +6620,9 @@ msgstr "No se pudo cargar la vista previa"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "Esta cuenta de Bluesky ya está vinculada a otra cuenta de Firefly."
+
+msgid "Computer rebuilt"
+msgstr "Ordenador reconstruido"
 
 msgid "Failed to send tip."
 msgstr "No se pudo enviar la propina."
@@ -6862,6 +6901,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "Caduca el {expiresLabel}"
+
+msgid "Can't reset your computer right now. Try again later."
+msgstr "No se puede restablecer tu ordenador ahora mismo. Inténtalo más tarde."
 
 msgid "Connect an account"
 msgstr "Conectar una cuenta"
@@ -7195,6 +7237,9 @@ msgstr "Aún no hay menciones"
 msgid "Final review"
 msgstr "Revisión final"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "Reenviar en {secondsLeft} s"
+
 msgid "Failed to unhide token."
 msgstr "No se pudo mostrar el token."
 
@@ -7451,6 +7496,9 @@ msgstr "Publicar tu respuesta"
 msgid "Final"
 msgstr "Final"
 
+msgid "Rebuild computer?"
+msgstr "¿Reconstruir el ordenador?"
+
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
 
@@ -7472,9 +7520,6 @@ msgstr "ID de usuario: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "El propietario puede establecer una tasa impositiva distinta para cada dirección asignada."
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "Enviado a {sentTo}. Puede tardar hasta un minuto en llegar; si no lo ves, revisa la carpeta de spam."
 
 msgid "Game Winner"
 msgstr "Ganador del juego"
@@ -7937,6 +7982,9 @@ msgstr "Tono"
 msgid "Pending"
 msgstr "Pendiente"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "Soluciona un ordenador bloqueado. Las tareas en curso se detienen; tus archivos se conservan."
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "Solo las personas a las que sigue el autor pueden comentar esta publicación."
 
@@ -8002,6 +8050,9 @@ msgstr "Juegos totales"
 
 msgid "Successfully bound Lens manager."
 msgstr "Administrador de Lens vinculado correctamente."
+
+msgid "Enter the 6-digit code from the email"
+msgstr "Introduce el código de 6 dígitos del correo"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "Entrada {input} · Salida {output} · En caché {cached}"
@@ -8234,6 +8285,9 @@ msgstr "Buena respuesta"
 
 msgid "Ask about this token"
 msgstr "Pregunta sobre este token"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "Todavía no tienes un ordenador. No hay nada que restablecer."
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."
