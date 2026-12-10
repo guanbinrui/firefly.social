@@ -468,7 +468,7 @@ export function FireflyWallet() {
                                         <Tooltip content={<Trans>More</Trans>} placement="top">
                                             <HeadlessMenuButton
                                                 aria-label={t`More`}
-                                                className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main"
+                                                className="flex size-8 cursor-pointer items-center justify-center rounded-full text-main transition-colors hover:bg-lightBg active:bg-lightBg"
                                             >
                                                 <MoreIcon width={20} height={20} />
                                             </HeadlessMenuButton>
@@ -548,7 +548,6 @@ export function FireflyWallet() {
                                 size="md"
                                 shape="circle"
                                 iconProps={{ className: cn({ 'rotate-180': !isOpen }) }}
-                                className="border border-secondaryLine bg-bg"
                                 onClick={() => {
                                     if (isOpen) updateFireflyWalletIsOpen(false);
                                     else void handleOpenWallet();
