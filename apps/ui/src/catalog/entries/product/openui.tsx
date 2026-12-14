@@ -63,7 +63,7 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-layout',
             title: 'Layout',
             description:
-                'Layout nodes, named after ChatKit widgets. Box is the root of every block; Row places 2–3 children side by side in equal, wrapping columns; Col stacks children inside a Row; Card groups a few nodes on a bordered surface; Divider separates groups inside it. Title, Text and Caption are plain-text leaves. Enum props fall back to a default while half-streamed, and containers nested past depth 4 draw nothing.',
+                'Layout nodes, named after ChatKit widgets. Box is the root of every block; Row places 2–3 children side by side in equal, wrapping columns; Col stacks children inside a Row; Card groups a few nodes flush with the reply (no border or fill); Divider separates groups inside it. Title, Text and Caption are plain-text leaves. Enum props fall back to a default while half-streamed, and containers nested past depth 4 draw nothing.',
             examples: [
                 demo(
                     'text',
@@ -236,6 +236,21 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'copy block',
                     'CopyBlock(text, title?): monospace text with its line breaks and a copy button. Past 12 lines it starts folded behind Show more.',
                     'copyBlock',
+                ),
+                demo(
+                    'quote',
+                    'Quote(text, source?, time?, url?): words copied from a tool result, cut at 400 characters, with who said them and when. An https url links the source, or names it by hostname when there is no source; any other url is dropped.',
+                    'quote',
+                ),
+                demo(
+                    'tag group',
+                    'TagGroup(tags, max?) of up to 20 {label, tone?}: Badge-style tags that wrap. Past max (6 by default) the rest fold behind +N; a single extra tag shows instead.',
+                    'tagGroup',
+                ),
+                demo(
+                    'carousel',
+                    'Carousel(children) of 3–8 Cards in one line that scrolls sideways and snaps, the next card peeking in. Only layout Cards are kept; it sits in a Box or TabItem like Row.',
+                    'carousel',
                 ),
             ],
         },
