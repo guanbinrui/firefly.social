@@ -11,9 +11,12 @@
  */
 
 import {
+    nitterProfileResponse,
     nitterTweetStatusResponse,
     polymarketEventResponse,
     postStateResponse,
+    PREDICTION_TAKE_POST_ID,
+    predictionTakePost,
     profileInfoResponse,
     TAKE_POST_ID,
     takePost,
@@ -48,7 +51,9 @@ async function resolveMock(input, init) {
     }
 
     if (FIREFLY_API.test(url.origin)) {
-        if (url.pathname === '/v2/wallet/profileinfo') return profileInfoResponse(url.searchParams.get('uid'));
+        if (url.pathname === '/v2/wallet/profileinfo') {
+            return profileInfoResponse(url.searchParams.get('uid'), url.searchParams.get('twitterHandle'));
+        }
         if (url.pathname === '/v1/polymarket/event/detail')
             return polymarketEventResponse(url.searchParams.get('slug'));
         if (url.pathname === '/v1/logreport/getpoststate') return postStateResponse(url.searchParams.get('post_id'));
@@ -60,6 +65,8 @@ async function resolveMock(input, init) {
     }
 
     if (url.origin === NITTER_API) {
+        const profileMatch = url.pathname.match(/^\/api\/([^/]+)\/profile$/);
+        if (profileMatch) return nitterProfileResponse(profileMatch[1], url.searchParams.has('_'));
         const match = url.pathname.match(/^\/api\/[^/]+\/status\/(\d+)$/);
         if (match) return nitterTweetStatusResponse(match[1]);
         return null;
@@ -67,9 +74,14 @@ async function resolveMock(input, init) {
 
     if (url.origin === LENS_API && url.pathname === '/graphql') {
         const body = await requestBody(input, init);
-        if (!body.includes(TAKE_POST_ID)) return null;
+        const fixture = body.includes(TAKE_POST_ID)
+            ? takePost()
+            : body.includes(PREDICTION_TAKE_POST_ID)
+              ? predictionTakePost()
+              : null;
+        if (!fixture) return null;
         const { operationName } = JSON.parse(body);
-        if (operationName === 'FireflyLensPost') return { data: { value: takePost() } };
+        if (operationName === 'FireflyLensPost') return { data: { value: fixture } };
         if (operationName === 'FireflyLensPostReferences') {
             return { data: { postReferences: { items: [], pageInfo: { next: null, prev: null } } } };
         }

@@ -4,7 +4,7 @@ import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
@@ -40,9 +40,12 @@ export const ShareAction = memo(function ShareAction({
     buttonClassName,
     iconSize,
 }: ShareActionProps) {
+    const { t } = useLingui();
+
     return (
         <MoreActionMenu
             className="z-10"
+            buttonProps={{ 'aria-label': t`Share` }}
             tooltip={<Trans>Share</Trans>}
             button={
                 <motion.span
