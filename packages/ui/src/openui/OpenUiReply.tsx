@@ -7,7 +7,6 @@ import { stripFireflyUiComments } from '#/fireflyUi.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
 import { OpenUiFollowupContext } from '#/openui/followupContext.js';
 import { type OpenUiSegment, splitOpenUiBlocks } from '#/openui/splitOpenUiBlocks.js';
-import { rewriteSearchCitations } from '#/searchCitations.js';
 
 // The OpenUI runtime is only needed by a reply that carries a program, so it
 // stays out of the bundle every chat user loads.
@@ -40,18 +39,11 @@ export interface OpenUiReplyProps extends MarkdownProps {
 export const OpenUiReply = memo(function OpenUiReply({
     children,
     streaming = false,
-    citationTurns,
     fireflyCards = true,
     onSendFollowup,
     ...markdownProps
 }: OpenUiReplyProps) {
-    // Cite tokens are numbered in order of first appearance. The prose is split
-    // into several documents below, so number them here, across the whole
-    // reply, and list the sources once at the end.
-    const { text, citations } = useMemo(
-        () => rewriteSearchCitations(fireflyCards ? children : stripFireflyUiComments(children), citationTurns ?? []),
-        [children, citationTurns, fireflyCards],
-    );
+    const text = useMemo(() => (fireflyCards ? children : stripFireflyUiComments(children)), [children, fireflyCards]);
     const segments = useMemo(() => splitOpenUiBlocks(text, streaming), [text, streaming]);
     const before = useMemo(() => precedingPrograms(segments), [segments]);
     const last = segments.length - 1;
@@ -78,11 +70,6 @@ export const OpenUiReply = memo(function OpenUiReply({
                     </Markdown>
                 ),
             )}
-            {citations.length > 0 ? (
-                <Markdown {...markdownProps} sources={citations}>
-                    {''}
-                </Markdown>
-            ) : null}
         </OpenUiFollowupContext.Provider>
     );
 });

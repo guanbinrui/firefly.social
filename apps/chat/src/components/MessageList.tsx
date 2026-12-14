@@ -2,6 +2,7 @@
 
 import '@dimensiondev/ui/ThinkingIndicator.css';
 
+import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
@@ -47,7 +48,9 @@ import {
     resolveMinimalActivityPlacement,
 } from '#/lib/minimalActivityPlacement.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
+import { riseToBottom } from '#/lib/scrollRise.js';
 import { toActivityEvents } from '#/lib/sessionEvents.js';
+import type { ThreadSegment } from '#/lib/threadSegments.js';
 import {
     collectTurnEndTimes,
     collectUserMessageTimes,
@@ -69,6 +72,10 @@ interface MessageListProps {
     messages: readonly ChatMessage[];
     /** The session's raw stream events, for reply and message times and activity timing. */
     events?: readonly SessionStreamEvent[];
+    /** The sessions this thread went through before the live one; `messages` includes theirs. */
+    earlier?: readonly ThreadSegment[];
+    /** The tag the live session's ids carry in `messages`. */
+    tag?: string | null;
     status: AgentTurnStatus;
     /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
     error?: Error;
@@ -129,6 +136,8 @@ function latestTurnAnchor(userMessage: Element) {
 export const MessageList = memo(function MessageList({
     messages,
     events,
+    earlier = EMPTY_LIST,
+    tag = null,
     status,
     error,
     onRespond,
@@ -164,6 +173,8 @@ export const MessageList = memo(function MessageList({
     const followingRef = useRef(true);
     const programmaticScrollRef = useRef(false);
     const userScrollingRef = useRef(false);
+    // Cancels the push-up animation of a just-sent question; null when none is playing.
+    const cancelRiseRef = useRef<(() => void) | null>(null);
     const userTurns = useMemo(() => getUserTurns(messages), [messages]);
     const userMessageCount = userTurns.length;
     const prevUserMessageCount = useRef(userMessageCount);
@@ -267,8 +278,15 @@ export const MessageList = memo(function MessageList({
         reserve.style.height = `${Math.max(0, container.clientHeight - turnHeight)}px`;
     }, []);
 
+    const stopRise = useCallback(() => {
+        cancelRiseRef.current?.();
+        cancelRiseRef.current = null;
+    }, []);
+
     const pinToBottom = useCallback(() => {
         syncReserve();
+        // The push-up already heads for the bottom; a pin would cut it short.
+        if (cancelRiseRef.current) return;
         if (!followingRef.current || userScrollingRef.current) return;
         const container = containerRef.current;
         if (!container) return;
@@ -278,13 +296,14 @@ export const MessageList = memo(function MessageList({
     }, [syncReserve]);
 
     const scrollToBottom = useCallback(() => {
+        stopRise();
         syncFollowing(true);
         userScrollingRef.current = false;
         const container = containerRef.current;
         if (!container) return;
         programmaticScrollRef.current = true;
         container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
-    }, [syncFollowing]);
+    }, [stopRise, syncFollowing]);
 
     const syncActiveTurn = useThrottledCallback(() => {
         if (jumpingRef.current) return;
@@ -321,6 +340,7 @@ export const MessageList = memo(function MessageList({
             const target = turn ? document.getElementById(userMessageElementId(turn.id)) : null;
             if (!container || !target) return;
 
+            stopRise();
             jumpingRef.current = true;
             setActiveTurnIndex(index);
             syncFollowing(false);
@@ -330,7 +350,7 @@ export const MessageList = memo(function MessageList({
             programmaticScrollRef.current = true;
             container.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
         },
-        [syncFollowing, userTurns],
+        [stopRise, syncFollowing, userTurns],
     );
 
     // Scrolls the quoted passage to the middle of the thread and highlights it once.
@@ -341,6 +361,7 @@ export const MessageList = memo(function MessageList({
             const range = container && userMessage ? findQuoteSourceRange(userMessage, container, quote) : null;
             if (!container || !range) return;
 
+            stopRise();
             syncFollowing(false);
             const rect = range.getBoundingClientRect();
             const offset = Math.max(0, (container.clientHeight - rect.height) / 2);
@@ -350,7 +371,7 @@ export const MessageList = memo(function MessageList({
             const content = contentRef.current;
             if (content) setQuoteFlash({ id: Date.now(), rects: getRangeLineRects(range, content) });
         },
-        [syncFollowing],
+        [stopRise, syncFollowing],
     );
 
     useEffect(() => {
@@ -364,6 +385,7 @@ export const MessageList = memo(function MessageList({
             const scrollTop = container.scrollTop;
             const scrolledUp = scrollTop < lastScrollTop - 1;
             lastScrollTop = scrollTop;
+            if (cancelRiseRef.current) return;
             const distance = container.scrollHeight - scrollTop - container.clientHeight;
             const nearBottom = distance <= FOLLOW_THRESHOLD_PX;
             // Instant pins fire `scroll` synchronously; ignore those so a layout
@@ -379,6 +401,7 @@ export const MessageList = memo(function MessageList({
             userScrollingRef.current = false;
         };
         const onUserScrollIntent = () => {
+            stopRise();
             userScrollingRef.current = true;
             programmaticScrollRef.current = false;
             jumpingRef.current = false;
@@ -425,7 +448,9 @@ export const MessageList = memo(function MessageList({
             syncActiveTurn.cancel();
             syncThreadSize.cancel();
         };
-    }, [pinToBottom, syncActiveTurn, syncFollowing, syncReserve, syncThreadSize]);
+    }, [pinToBottom, stopRise, syncActiveTurn, syncFollowing, syncReserve, syncThreadSize]);
+
+    useEffect(() => stopRise, [stopRise]);
 
     useLayoutEffect(() => {
         if (userMessageCount > prevUserMessageCount.current) {
@@ -438,12 +463,22 @@ export const MessageList = memo(function MessageList({
             if (container && userMessage && userMessageCount > 1) {
                 reserveActiveRef.current = true;
                 syncReserve();
-                const anchor = latestTurnAnchor(userMessage);
-                const nextTop =
-                    container.scrollTop + (anchor.getBoundingClientRect().top - container.getBoundingClientRect().top);
-                programmaticScrollRef.current = true;
-                container.scrollTop = nextTop;
-                programmaticScrollRef.current = false;
+                stopRise();
+                // Only a question sent from here pushes the thread up; one loaded with the history is just shown.
+                const sent = messagesRef.current.findLast((message) => message.role === 'user');
+                if (sent?.metadata?.status === 'submitted') {
+                    cancelRiseRef.current = riseToBottom(container, () => {
+                        cancelRiseRef.current = null;
+                    });
+                } else {
+                    const anchor = latestTurnAnchor(userMessage);
+                    const nextTop =
+                        container.scrollTop +
+                        (anchor.getBoundingClientRect().top - container.getBoundingClientRect().top);
+                    programmaticScrollRef.current = true;
+                    container.scrollTop = nextTop;
+                    programmaticScrollRef.current = false;
+                }
             } else {
                 pinToBottom();
             }
@@ -451,13 +486,13 @@ export const MessageList = memo(function MessageList({
         prevUserMessageCount.current = userMessageCount;
         syncActiveTurn();
         syncThreadSize();
-    }, [userMessageCount, pinToBottom, syncActiveTurn, syncFollowing, syncReserve, syncThreadSize]);
+    }, [userMessageCount, pinToBottom, stopRise, syncActiveTurn, syncFollowing, syncReserve, syncThreadSize]);
 
     // A thread opened from history starts flush with its last reply.
     useLayoutEffect(() => {
         reserveActiveRef.current = false;
         syncReserve();
-    }, [sessionId, syncReserve]);
+    }, [syncReserve]);
 
     // ResizeObserver misses some stream steps — a finished tool row is the same
     // height as a running one, then tokens appear below the fold. Pin on each
@@ -476,8 +511,33 @@ export const MessageList = memo(function MessageList({
         return -1;
     }, [messages]);
 
-    const userMessageTimes = useMemo(() => collectUserMessageTimes(events, messages), [events, messages]);
-    const activityEvents = useMemo(() => toActivityEvents(events, messages), [events, messages]);
+    const earlierIds = useMemo(
+        () => new Set(earlier.flatMap((segment) => segment.messages.map((message) => message.id))),
+        [earlier],
+    );
+    const liveMessages = useMemo(
+        () => (earlierIds.size ? messages.filter((message) => !earlierIds.has(message.id)) : messages),
+        [earlierIds, messages],
+    );
+    // Each session's events are read with its own messages: both count turns and parts from zero.
+    const earlierTimes = useMemo(
+        () => ({
+            messages: earlier.flatMap((segment) => [
+                ...collectUserMessageTimes(segment.events, segment.messages, segment.tag),
+            ]),
+            turnEnds: earlier.flatMap((segment) => [...collectTurnEndTimes(segment.events, segment.tag)]),
+            activity: earlier.flatMap((segment) => toActivityEvents(segment.events, segment.messages)),
+        }),
+        [earlier],
+    );
+    const userMessageTimes = useMemo(
+        () => new Map([...earlierTimes.messages, ...collectUserMessageTimes(events, liveMessages, tag)]),
+        [earlierTimes, events, liveMessages, tag],
+    );
+    const activityEvents = useMemo(
+        () => [...earlierTimes.activity, ...toActivityEvents(events, liveMessages)],
+        [earlierTimes, events, liveMessages],
+    );
     const { separators, now } = useMemo(() => {
         const now = Date.now();
         return {
@@ -488,7 +548,10 @@ export const MessageList = memo(function MessageList({
         };
     }, [messages, userMessageTimes, showTodayTimeSeparators]);
 
-    const turnEndTimes = useMemo(() => collectTurnEndTimes(events), [events]);
+    const turnEndTimes = useMemo(
+        () => new Map([...earlierTimes.turnEnds, ...collectTurnEndTimes(events, tag)]),
+        [earlierTimes, events, tag],
+    );
     const replyTime = (turnId: string | undefined) => {
         const time = turnId ? turnEndTimes.get(turnId) : undefined;
         if (time === undefined) return undefined;
@@ -626,7 +689,8 @@ export const MessageList = memo(function MessageList({
                         </div>
                     ) : null}
                 </div>
-                <div ref={reserveRef} aria-hidden className="h-0 shrink-0" />
+                {/* The reduced-motion rules in globals.css give every element a transition, which would delay the new height past a pin in the same frame. */}
+                <div ref={reserveRef} aria-hidden className="h-0 shrink-0 transition-none" />
             </div>
             {onAskSelection ? <SelectionAskButton containerRef={containerRef} onAsk={onAskSelection} /> : null}
             {showQuickNav ? (
