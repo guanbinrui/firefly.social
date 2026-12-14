@@ -1,4 +1,6 @@
 @import '@dimensiondev/design/styles/tokens.css';
+@import '@dimensiondev/design/styles/festive.css';
+@import '@dimensiondev/ui/festive.css';
 
 @tailwind base;
 @tailwind components;
@@ -41,13 +43,12 @@ html[data-session='1'] [data-signed-out-only] {
     display: none;
 }
 
-/* Clearance for the floating wallet button (FireflyWallet, data-wallet-fab): 48px at 16px from the
-   bottom. The FAB is max-md:hidden, so clearance starts at md. Below lg it sits over the content
-   column (from there up, over the right aside), so columns marked data-fab-clearance end 5rem
-   lower and their last card can scroll out from under it. */
-@media (min-width: 768px) and (not (min-width: 1024px)) {
-    body:has([data-wallet-fab]) [data-fab-clearance] {
-        padding-bottom: calc(var(--mobile-bottom-bar-height, 0px) + 5rem);
+/* Clearance for the bottom-pinned Floating Dock capsule (`[data-floating-dock]`): 56px at 24px
+   from the bottom. Shown from md (619px) up; below 1024px (no right aside) it floats over the
+   content column, so columns marked data-fab-clearance add bottom padding to scroll past it. */
+@media (min-width: 619px) and (not (min-width: 1024px)) {
+    body:has([data-floating-dock]) [data-fab-clearance] {
+        padding-bottom: calc(var(--mobile-bottom-bar-height, 0px) + 6rem);
     }
 }
 
@@ -99,6 +100,39 @@ html[data-session='1'] [data-signed-out-only] {
     [data-sidebar-motion] [data-sidebar],
     [data-sidebar-motion] [data-app-shell-column] {
         transition: none;
+    }
+}
+
+/* The perps terminal's app shell spans the viewport (AppShell sets data-app-shell-wide), so the
+   dock's containers (wallet drawer, launchers) follow it to the right edge. From 1280px the open
+   wallet drawer is the terminal's fourth card, in the column reserved for it: 0.5rem from the right
+   and bottom edges, and as tall as the other cards, which start under the page header, the hot
+   markets row and the canvas padding (3rem + 2rem + 0.5rem, PerpsResponsive.module.css). */
+html:has([data-app-shell-wide]) {
+    --app-frame-max-width: 100%;
+}
+
+@media (min-width: 1280px) {
+    html:has([data-app-shell-wide]) {
+        --wallet-dock-offset: 0.5rem;
+        --wallet-dock-height: max(480px, calc(100dvh - 6rem));
+    }
+
+    /* A card like the terminal's other three: no drawer shadow while attached (detached keeps its shadow). */
+    html:has([data-app-shell-wide]) [data-wallet-attached] [data-wallet-panel] {
+        box-shadow: none;
+    }
+
+    /* Shift top-right snackbars left of an attached wallet pane so toasts never block its title-bar controls. */
+    html:has([data-wallet-attached]) [data-snackbar-container='true'] {
+        right: calc(385px + 1.5rem);
+    }
+
+    /* Replace the standard three-column right aside while Firefly Wallet is attached on the right,
+       preventing clipped AsideSearchBar / sidebar strips across 1280px–1920px. */
+    html:has([data-wallet-attached]) [data-normal-aside] {
+        visibility: hidden;
+        pointer-events: none;
     }
 }
 
@@ -756,6 +790,12 @@ body {
 html[data-chat-lifted] .ambient-background {
     z-index: 40;
     background-color: rgb(var(--color-bottom));
+}
+
+/* The Christmas skin brings its own snow, so the glows and sparks step aside. Only the children:
+   the container is still the opaque base of fullscreen chat (above). */
+html[data-skin='xmas'] .ambient-background > * {
+    display: none;
 }
 
 .ambient-background-leave {

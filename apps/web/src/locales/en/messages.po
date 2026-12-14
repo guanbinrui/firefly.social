@@ -875,9 +875,6 @@ msgstr "on {platform}"
 msgid "Replying…"
 msgstr "Replying…"
 
-msgid "Open Firefly Wallet"
-msgstr "Open Firefly Wallet"
-
 msgid "{displayName} authorization completed."
 msgstr "{displayName} authorization completed."
 
@@ -1103,6 +1100,9 @@ msgstr "Your X login has expired. Please sign in to X again."
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "The scheduled time has passed. Please reset."
+
+msgid "Drag horizontally"
+msgstr "Drag horizontally"
 
 #. placeholder {0}: coin.name
 msgid "Total amount of {0} held in treasuries by public companies and governments."
@@ -1605,6 +1605,9 @@ msgstr "Oops! Your account is currently blocked. Reach out to support for more d
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "Keep Your Recovery Phrase Safe"
 
+msgid "Group Chat"
+msgstr "Group Chat"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Approve {who} to spend {formatted} of the token at {0}"
@@ -1969,6 +1972,9 @@ msgstr "Game Lines"
 
 msgid "Appearance"
 msgstr "Appearance"
+
+msgid "Detach wallet"
+msgstr "Detach wallet"
 
 msgid "What are their open positions?"
 msgstr "What are their open positions?"
@@ -4078,6 +4084,9 @@ msgstr "Cross at handles"
 msgid "Add Wallet"
 msgstr "Add Wallet"
 
+msgid "Drag dock horizontally"
+msgstr "Drag dock horizontally"
+
 msgid "Tip sent, but the message could not be sent."
 msgstr "Tip sent, but the message could not be sent."
 
@@ -4768,6 +4777,9 @@ msgstr "Media post"
 
 msgid "Liquidation warning"
 msgstr "Liquidation warning"
+
+msgid "Attach to side"
+msgstr "Attach to side"
 
 msgid "Failed to load this skill"
 msgstr "Failed to load this skill"
@@ -8326,6 +8338,9 @@ msgstr "You don't have a computer yet. Nothing to reset."
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "The contract owner has restrictions on trading cooldown."
 
+msgid "Quick dock"
+msgstr "Quick dock"
+
 msgid "Partially filled: {amount}/{total} {coin}"
 msgstr "Partially filled: {amount}/{total} {coin}"
 
@@ -9319,6 +9334,9 @@ msgstr "Failed to block @{0} on {sourceName}."
 
 msgid "GIFs"
 msgstr "GIFs"
+
+msgid "Community and trading group chats are coming soon."
+msgstr "Community and trading group chats are coming soon."
 
 msgid "More social options"
 msgstr "More social options"
