@@ -29,7 +29,7 @@ export const TokensList = memo(function TokensList() {
             ) : !tokens.length ? (
                 <TabEmptyState />
             ) : (
-                <div className="w-full pt-4">
+                <div className="w-full">
                     {tokens.map((token) => (
                         <TokenItem
                             token={token}

@@ -40,9 +40,9 @@ describe('wallet UI v2 theme contract', () => {
     });
 
     it('keeps the light palette independent from the legacy theme', () => {
-        expect(uiV2Theme).toContain('--ui-v2-surface-background: 255 255 255;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-background: 246 248 250;');
         expect(uiV2Theme).toContain('--ui-v2-surface-neutral: 7 16 27;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 245 245 245;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 234 237 240;');
         expect(uiV2Theme).toContain('--ui-v2-text-secondary: 102 102 102;');
         expect(uiV2Theme).toContain('--ui-v2-text-accent: 146 80 255;');
     });
