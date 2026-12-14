@@ -1,0 +1,606 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { type CSSProperties, memo, type ReactNode } from 'react';
+
+import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
+import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
+import { Lights } from '#/app/wrapped-2026/components/Lights.js';
+import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
+import { Snow } from '#/app/wrapped-2026/components/Snow.js';
+import { useMonthName } from '#/app/wrapped-2026/components/useMonthName.js';
+import { mockWrapped } from '#/app/wrapped-2026/mock.js';
+
+function slideClass(base: string, active: boolean, prev: boolean) {
+    return ['slide', base, active ? 'active' : '', prev ? 'prev' : ''].filter(Boolean).join(' ');
+}
+
+function SlideShell({
+    className,
+    title,
+    decor,
+    active,
+    prev,
+    children,
+}: {
+    className: string;
+    title: string;
+    decor: ReactNode;
+    active: boolean;
+    prev: boolean;
+    children: ReactNode;
+}) {
+    return (
+        <section className={slideClass(className, active, prev)} aria-label={title}>
+            <div className="bg" />
+            <div className="decor" aria-hidden>
+                {decor}
+            </div>
+            <div className="content">{children}</div>
+        </section>
+    );
+}
+
+interface SlideState {
+    active: boolean;
+    prev: boolean;
+}
+
+const renderSpan = (chunks: ReactNode) => <span>{chunks}</span>;
+const renderToSpan = (chunks: ReactNode) => <span className="to">{chunks}</span>;
+const renderBold = (chunks: ReactNode) => <b>{chunks}</b>;
+const renderBoldCountUp = (value: number, active: boolean) => () => (
+    <b>
+        <CountUp value={value} active={active} delay={450} />
+    </b>
+);
+
+const data = mockWrapped;
+
+/** Position in a group whose items come in one after another. */
+const stagger = (index: number, style?: CSSProperties) => ({ ...style, '--i': index }) as CSSProperties;
+
+export const SlideCover = memo(function SlideCover({ active, prev }: SlideState) {
+    const t = useTranslations();
+
+    return (
+        <SlideShell
+            className="s1"
+            title={t('title')}
+            active={active}
+            prev={prev}
+            decor={
+                <>
+                    <Snow />
+                    <Lights className="cover-lights" />
+                    <svg
+                        style={{ position: 'absolute', left: -70, top: 520, width: 170, opacity: 0.95 }}
+                        viewBox="0 0 200 200"
+                        aria-hidden
+                    >
+                        <g fill="#FFE23D">
+                            <rect x="12" y="95" width="176" height="10" rx="5" />
+                            <rect x="95" y="12" width="10" height="176" rx="5" />
+                            <rect x="12" y="95" width="176" height="10" rx="5" transform="rotate(45 100 100)" />
+                            <rect x="12" y="95" width="176" height="10" rx="5" transform="rotate(-45 100 100)" />
+                        </g>
+                    </svg>
+                </>
+            }
+        >
+            <div className="wrapped-label a1">
+                {t.rich('cover.brand', { wrapped: renderSpan })}
+            </div>
+            <div className="cover-year-wrap pop">
+                <div className="cover-year">{data.year}</div>
+                <ChristmasHat className="cover-hat" />
+            </div>
+            <h2 className="cover-title a2">
+                {t('cover.titleBefore', { year: data.year })}
+                <br />
+                <em>{t('cover.titleEm')}</em>
+            </h2>
+            <div className="cover-user a3">{t('cover.userYear', { username: data.username })}</div>
+            <div className="cover-demo a4">{t('cover.wish')}</div>
+            <div className="tap-tip a5">{t('cover.tapTip')}</div>
+        </SlideShell>
+    );
+});
+
+export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState) {
+    const t = useTranslations();
+    const monthName = useMonthName();
+    const { posts } = data;
+    const peakMonth = monthName(posts.peakMonth, 'short');
+    // "8月": the digits are set big and the unit small; "Aug" stays whole.
+    const monthNumber = /^\d+/.exec(peakMonth)?.[0];
+
+    return (
+        <SlideShell className="s2" title={t('posts.kicker')} active={active} prev={prev} decor={<Snow />}>
+            <div className="kicker a1">{t('posts.kicker')}</div>
+            <div className="big post-num pop">
+                <CountUp value={posts.total} active={active} />
+            </div>
+            <h2 className="cn-title a2" style={{ whiteSpace: 'pre-line' }}>
+                {t('posts.title')}
+            </h2>
+            <div className="stat-row a3">
+                <div className="stat-box sb-blue">
+                    <div className="lbl">{t('posts.peakMonthLbl')}</div>
+                    <div className="val">
+                        {monthNumber}
+                        {monthNumber ? <small>{peakMonth.slice(monthNumber.length)}</small> : peakMonth}
+                    </div>
+                    <div className="note">{t('posts.peakMonthNote', { count: posts.peakMonthCount })}</div>
+                </div>
+                <div className="stat-box sb-pink">
+                    <div className="lbl">{t('posts.peakHoursLbl')}</div>
+                    <div className="val" style={{ fontSize: 38, paddingTop: 8, whiteSpace: 'nowrap' }}>
+                        {posts.peakHours}
+                        <small>{t('posts.hoursSuffix')}</small>
+                    </div>
+                    <div className="note">{t('posts.peakHoursNote')}</div>
+                </div>
+            </div>
+            <div className="bars" role="img" aria-label={t('posts.chartLabel', { month: monthName(posts.peakMonth) })}>
+                {posts.monthlyHeights.map((height, index) => (
+                    <i
+                        key={index}
+                        className={index === posts.peakMonth - 1 ? 'hot' : undefined}
+                        style={stagger(index, { height: `${height}%` })}
+                    />
+                ))}
+            </div>
+            <div className="bars-lbl a4" aria-hidden>
+                {Array.from({ length: 12 }, (_, i) => (
+                    <span key={i}>{i + 1}</span>
+                ))}
+            </div>
+            <div className="sub a5" style={{ marginTop: 18, fontWeight: 700 }}>
+                {t('posts.footer')}
+            </div>
+        </SlideShell>
+    );
+});
+
+export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideState) {
+    const t = useTranslations();
+    const { topPost, displayName, username, avatarLetter, avatarColor } = data;
+
+    return (
+        <SlideShell className="s3" title={t('topPost.kicker')} active={active} prev={prev} decor={<Snow />}>
+            <div className="kicker a1">{t('topPost.kicker')}</div>
+            <h2 className="cn-title a1" style={{ whiteSpace: 'pre-line' }}>
+                {t('topPost.title')}
+            </h2>
+            <div className="post-card a2">
+                <div className="post-head">
+                    <div className="avatar" style={{ background: avatarColor }}>
+                        {avatarLetter}
+                    </div>
+                    <div className="post-name">
+                        {displayName}
+                        <small>
+                            @{username} · {t('mock.dateLabel')}
+                        </small>
+                    </div>
+                    <div className="post-net">{topPost.network}</div>
+                </div>
+                <div className="post-text">{t('mock.postText')}</div>
+                <div className="post-stats">
+                    <span>
+                        💬 <b>{topPost.replies}</b>
+                    </span>
+                    <span>
+                        🔁 <b>{topPost.reposts}</b>
+                    </span>
+                    <span>
+                        ❤️ <b>{topPost.likes.toLocaleString('en-US')}</b>
+                    </span>
+                </div>
+            </div>
+            <div className="likes-big a3">
+                <div className="n">
+                    <CountUp value={topPost.likes} active={active} delay={350} />
+                </div>
+                <div className="t">{t('topPost.likesUnit')}</div>
+            </div>
+            <div className="sub a4" style={{ marginTop: 14, fontWeight: 700 }}>
+                {t('topPost.footer', { times: topPost.likesVsAverage })}
+            </div>
+        </SlideShell>
+    );
+});
+
+export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideState) {
+    const t = useTranslations();
+    const { market } = data;
+
+    return (
+        <SlideShell className="s4" title={t('market.kicker')} active={active} prev={prev} decor={<Snow />}>
+            <div className="kicker a1">{t('market.kicker')}</div>
+            <h2 className="a2" style={{ whiteSpace: 'pre-line' }}>
+                {t('market.title')}
+            </h2>
+            <div className="market-name pop">
+                <span>{market.name}</span>
+                <br />
+                {t('market.kind')}
+            </div>
+            <div className="ticket a3">
+                <div className="t-row">
+                    <span>{t('market.trades')}</span>
+                    <span className="v">
+                        <CountUp value={market.trades} active={active} delay={350} />{' '}
+                        <small>{t('market.tradesUnit')}</small>
+                    </span>
+                </div>
+                <div className="t-row">
+                    <span>{t('market.share')}</span>
+                    <span className="v">
+                        <CountUp value={market.sharePercent} active={active} delay={350} />
+                        <small>%</small>
+                    </span>
+                </div>
+                <div className="t-row">
+                    <span>{t('market.favoriteSub')}</span>
+                    <span className="v" style={{ fontFamily: 'var(--sans)', fontSize: 17 }}>
+                        {t('mock.favoriteSub')}
+                    </span>
+                </div>
+            </div>
+            <div className="chips">
+                {market.chips.map((chip, index) => (
+                    <div key={chip.key} className={chip.active ? 'chip on' : 'chip'} style={stagger(index)}>
+                        {t(`market.${chip.key}`, { pct: chip.percent })}
+                    </div>
+                ))}
+            </div>
+        </SlideShell>
+    );
+});
+
+export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideState) {
+    const t = useTranslations();
+    const monthName = useMonthName();
+    const { winRate } = data;
+
+    return (
+        <SlideShell className="s5" title={t('winRate.kicker')} active={active} prev={prev} decor={<Snow />}>
+            <div className="kicker a1">{t('winRate.kicker')}</div>
+            <h2 className="cn-title a1">{t('winRate.title')}</h2>
+            <div className="gauge-wrap">
+                <div className="rays" aria-hidden />
+                <svg viewBox="0 0 300 300" aria-hidden>
+                    <circle cx="150" cy="150" r="124" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="26" />
+                    <circle
+                        cx="150"
+                        cy="150"
+                        r="124"
+                        fill="none"
+                        stroke="#FFE23D"
+                        strokeWidth="26"
+                        strokeLinecap="round"
+                        strokeDasharray="779"
+                        className="gauge-arc"
+                        strokeDashoffset={winRate.gaugeDashOffset}
+                    />
+                </svg>
+                <div className="gauge-center">
+                    <div className="m">{monthName(winRate.bestMonth)}</div>
+                    <div className="p">
+                        <CountUp value={winRate.percent} active={active} decimals={1} suffix="%" delay={300} />
+                    </div>
+                    <div style={{ fontSize: 15, fontWeight: 800, marginTop: 4 }}>{t('winRate.predictRate')}</div>
+                </div>
+            </div>
+            <div
+                className="months"
+                role="img"
+                aria-label={t('winRate.chartLabel', { month: monthName(winRate.bestMonth) })}
+            >
+                {winRate.monthlyHeights.map((height, index) => (
+                    <i
+                        key={index}
+                        className={index === winRate.bestMonth - 1 ? 'hot' : undefined}
+                        style={stagger(index, { height: `${height}%` })}
+                    />
+                ))}
+            </div>
+            <div className="months-lbl a3" aria-hidden>
+                {Array.from({ length: 12 }, (_, i) => (
+                    <span key={i} style={i + 1 === winRate.bestMonth ? { color: '#FFE23D' } : undefined}>
+                        {i + 1}
+                    </span>
+                ))}
+            </div>
+            <div className="sub a4" style={{ marginTop: 20, textAlign: 'center', fontWeight: 700 }}>
+                {t('winRate.footer')}
+            </div>
+        </SlideShell>
+    );
+});
+
+interface LossSlideProps extends SlideState {
+    hidden: boolean;
+    onToggleHide: () => void;
+}
+
+export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggleHide }: LossSlideProps) {
+    const t = useTranslations();
+    const { loss } = data;
+
+    return (
+        <SlideShell className="s6" title={t('loss.kicker')} active={active} prev={prev} decor={<Snow />}>
+            <div className="kicker a1">{t('loss.kicker')}</div>
+            <h2 className="cn-title a1" style={{ whiteSpace: 'pre-line' }}>
+                {t('loss.title')}
+            </h2>
+            <div className={hidden ? 'loss-box a2 hidden-amt' : 'loss-box a2'}>
+                <div className="lbl">{t('loss.lbl')}</div>
+                <div className="loss-amt">
+                    <span className="real">
+                        -$
+                        <CountUp value={loss.amount} active={!!active && !hidden} decimals={2} delay={0} />
+                    </span>
+                    <span className="masked">
+                        <span className="sr-only">{t('loss.hidden')}</span>
+                    </span>
+                </div>
+                <div className="loss-market">{t('loss.marketLabel')}</div>
+                <button
+                    className="btn btn-white loss-btn"
+                    type="button"
+                    onClick={(event) => {
+                        event.stopPropagation();
+                        onToggleHide();
+                    }}
+                >
+                    {hidden ? t('loss.show') : t('loss.hide')}
+                </button>
+            </div>
+            <div className="joke a3">
+                {t('loss.joke')}
+                <small>{t('loss.jokeSign')}</small>
+            </div>
+        </SlideShell>
+    );
+});
+
+export const SlideBlessing = memo(function SlideBlessing({ active, prev }: SlideState) {
+    const t = useTranslations();
+    const monthName = useMonthName();
+    const { username, posts, market, winRate } = data;
+
+    return (
+        <SlideShell
+            className="s7"
+            title={t('blessing.kicker')}
+            active={active}
+            prev={prev}
+            decor={
+                <>
+                    <Snow />
+                    <Lights style={{ bottom: 44 }} />
+                </>
+            }
+        >
+            <div className="kicker a1">{t('blessing.kicker')}</div>
+            <div className="letter a2">
+                <h2 style={{ whiteSpace: 'pre-line' }}>
+                    {t.rich('blessing.title', {
+                        username,
+                        to: renderToSpan,
+                    })}
+                </h2>
+                <p>
+                    {t('blessing.p1', {
+                        posts: posts.total.toLocaleString('en-US'),
+                        peakMonth: monthName(posts.peakMonth),
+                        market: market.name,
+                        bestMonth: monthName(winRate.bestMonth),
+                    })}
+                </p>
+                <p>{t('blessing.p2')}</p>
+                <p>{t('blessing.p3')}</p>
+            </div>
+        </SlideShell>
+    );
+});
+
+interface PassSlideProps extends SlideState {
+    selectedFriend: string | null;
+    onSelectFriend: (handle: string | null) => void;
+    sheet: 'pass' | 'share' | null;
+    onOpenPass: () => void;
+    onOpenShare: () => void;
+    onCloseSheet: () => void;
+    onSendHat: () => void;
+    onSaveShare: () => void;
+    toast: string | null;
+}
+
+export const SlidePass = memo(function SlidePass({
+    active,
+    prev,
+    selectedFriend,
+    onSelectFriend,
+    sheet,
+    onOpenPass,
+    onOpenShare,
+    onCloseSheet,
+    onSendHat,
+    onSaveShare,
+    toast,
+}: PassSlideProps) {
+    const t = useTranslations();
+    const monthName = useMonthName();
+    const { fromFriend, hatPassCount, username, posts, topPost, market, winRate, friends, year } = data;
+
+    return (
+        <section className={slideClass('s8', active, prev)} aria-label={t('pass.tip')}>
+            <div className="bg" />
+            <div className="decor" aria-hidden>
+                <Snow />
+            </div>
+            <div className="content">
+                <h2 className="pass-title a1" style={{ whiteSpace: 'pre-line' }}>
+                    {t.rich('pass.title', {
+                        friend: fromFriend,
+                        b: renderBold,
+                    })}
+                </h2>
+                <div className="avatar-stage pop">
+                    <div className="rays" aria-hidden />
+                    <div className="avatar-big">
+                        <svg viewBox="0 0 160 160" width="100%" height="100%" aria-hidden>
+                            <rect width="160" height="160" fill="#C4A8FF" />
+                            <circle cx="80" cy="66" r="34" fill="#FFD2B0" />
+                            <path d="M22 160c4-40 30-56 58-56s54 16 58 56z" fill="#2F6BFF" />
+                            <circle cx="68" cy="66" r="4" fill="#120A2A" />
+                            <circle cx="92" cy="66" r="4" fill="#120A2A" />
+                            <path
+                                d="M68 80c6 6 18 6 24 0"
+                                stroke="#120A2A"
+                                strokeWidth="3.5"
+                                fill="none"
+                                strokeLinecap="round"
+                            />
+                            <circle cx="58" cy="76" r="5" fill="#FF7AC6" opacity=".7" />
+                            <circle cx="102" cy="76" r="5" fill="#FF7AC6" opacity=".7" />
+                        </svg>
+                    </div>
+                    <ChristmasHat className="hat sway" />
+                </div>
+                <div className="count-pill a3">
+                    {t.rich('pass.count', {
+                        count: hatPassCount,
+                        b: renderBoldCountUp(hatPassCount, active),
+                    })}
+                </div>
+                <div className="pass-actions a4">
+                    <div className="pass-tip">{t('pass.tip')}</div>
+                    <button
+                        className="btn btn-yellow"
+                        type="button"
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            onOpenPass();
+                        }}
+                    >
+                        {t('pass.sendHat')}
+                    </button>
+                    <button
+                        className="btn btn-ghost"
+                        type="button"
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            onOpenShare();
+                        }}
+                    >
+                        {t('pass.shareCard')}
+                    </button>
+                </div>
+            </div>
+
+            <Sheet
+                open={sheet === 'pass'}
+                title={t('pass.sheetTitle')}
+                description={t('pass.sheetSub')}
+                onClose={onCloseSheet}
+            >
+                <div className="friends">
+                    {friends.map((friend) => {
+                        const selected = selectedFriend === friend.handle;
+                        return (
+                            <button
+                                key={friend.handle}
+                                className={selected ? 'friend sel' : 'friend'}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() => onSelectFriend(selected ? null : friend.handle)}
+                            >
+                                <span className="avatar" style={{ background: friend.color }} aria-hidden>
+                                    {friend.letter}
+                                </span>
+                                <span>@{friend.handle}</span>
+                                <span className="check" aria-hidden>
+                                    {selected ? '✓' : ''}
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+                <div className="share-row">
+                    <button className="btn btn-pink" type="button" onClick={onSendHat}>
+                        {t('pass.send')}
+                    </button>
+                    <button className="btn btn-white" type="button" onClick={onCloseSheet}>
+                        {t('pass.cancel')}
+                    </button>
+                </div>
+            </Sheet>
+
+            <Sheet open={sheet === 'share'} title={t('pass.shareTitle')} onClose={onCloseSheet}>
+                <div className="share-card">
+                    <div className="sc-bg" />
+                    <div className="sc-in">
+                        <div className="sc-head">
+                            <div className="sc-brand">
+                                {t.rich('cover.brand', {
+                                    wrapped: renderSpan,
+                                })}
+                            </div>
+                            <div className="demo-pill">{t('pass.shareEdition')}</div>
+                        </div>
+                        <div style={{ fontSize: 26, fontWeight: 900, marginTop: 10, lineHeight: 1.15 }}>
+                            {t('pass.shareHeadline', { username, year })}
+                            <br />
+                            <span style={{ color: '#FFE23D' }}>{t('pass.shareHatLine')}</span>
+                        </div>
+                        <div className="sc-grid">
+                            <div className="sc-cell">
+                                <div className="l">{t('pass.statPosts')}</div>
+                                <div className="v">{posts.total.toLocaleString('en-US')}</div>
+                            </div>
+                            <div className="sc-cell">
+                                <div className="l">{t('pass.statLikes')}</div>
+                                <div className="v">{topPost.likes.toLocaleString('en-US')}</div>
+                            </div>
+                            <div className="sc-cell">
+                                <div className="l">{t('pass.statMarket')}</div>
+                                <div className="v" style={{ fontFamily: 'var(--sans)', fontWeight: 900, fontSize: 18 }}>
+                                    {t('pass.statMarketValue', { name: market.name })}
+                                </div>
+                            </div>
+                            <div className="sc-cell">
+                                <div className="l">{t('pass.statWin')}</div>
+                                <div className="v">
+                                    {t('pass.statWinValue', {
+                                        month: monthName(winRate.bestMonth, 'short'),
+                                        pct: winRate.percent,
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                        <div style={{ marginTop: 12, fontSize: 12, fontWeight: 700, opacity: 0.9 }}>
+                            {t('pass.shareFooter', { friend: fromFriend })}
+                        </div>
+                    </div>
+                </div>
+                <div className="share-row">
+                    <button className="btn btn-yellow" type="button" onClick={onSaveShare}>
+                        {t('pass.save')}
+                    </button>
+                    <button className="btn btn-white" type="button" onClick={onCloseSheet}>
+                        {t('pass.close')}
+                    </button>
+                </div>
+            </Sheet>
+
+            <div className={toast ? 'toast show' : 'toast'} aria-live="polite">
+                {toast}
+            </div>
+        </section>
+    );
+});
