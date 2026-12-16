@@ -8,17 +8,21 @@
     "nextPage": "Siguiente →",
     "pageStatus": "Página {page} de {total}: {title}",
     "toast": {
-        "pickFriend": "Elige a un amigo primero",
-        "hatSent": "🎅 Gorro enviado a @{handle}",
-        "shareReady": "🖼️ Tarjeta lista"
+        "saved": "🖼️ Imagen guardada",
+        "saveFailed": "No se pudo guardar la imagen, inténtalo de nuevo",
+        "openInFirefly": "Abre Firefly para compartir con un amigo",
+        "composeFailed": "No se pudo abrir el editor, inténtalo de nuevo"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · Navidad",
         "titleBefore": "Tu {year},",
         "titleEm": "con gorro de Santa",
-        "userYear": "El año de @{username}",
+        "userYear": "El año de {username}",
         "wish": "🎄 Que esta Navidad te envuelva en cariño y buenas noticias.",
-        "tapTip": "Toca el lado derecho para empezar →"
+        "signIn": "Inicia sesión para ver tu año",
+        "loading": "Envolviendo tu año…",
+        "failed": "No pudimos preparar tu año",
+        "retry": "Reintentar"
     },
     "posts": {
         "kicker": "TUS POSTS",
@@ -28,35 +32,47 @@
         "peakHoursLbl": "Horas favoritas",
         "hoursSuffix": "",
         "peakHoursNote": "Búho nocturno certificado 🦉",
-        "footer": "En X · Farcaster · Lens · Bluesky — un post, cuatro redes ✨",
-        "chartLabel": "Posts por mes. El mayor: {month}."
+        "peakHoursCount": "{count} publicaciones en esa hora",
+        "footer": "Publicado en {platforms} ✨",
+        "chartLabel": "Posts por mes. El mayor: {month}.",
+        "emptyTitle": "Aún no publicaste este año —\nun verdadero explorador 🧭",
+        "emptyFooter": "Observar también cuenta. Saluda el próximo año ✨",
+        "emptyPlatforms": "Conectado: {platforms}",
+        "unavailable": "Esta vez no pudimos cargar {platforms}"
     },
     "topPost": {
         "kicker": "TOP POST · Más likes",
+        "latestKicker": "LATEST POST · Más reciente",
         "title": "Este se llevó el cariño de todos ❤️",
         "likesUnit": "likes",
-        "footer": "{times}× tu media anual por post — este sí habló."
+        "footer": "{times}× tu media anual por post — este sí habló.",
+        "latestTitle": "Tu publicación más reciente 📝"
     },
     "market": {
+        "kicker": "PREDICTIONS · Tu año prediciendo",
+        "title": "Tu año en los\nmercados de predicción",
+        "volume": "Volumen total",
+        "peakMonth": "Mes con más volumen",
+        "peakMonthValue": "{month} · {volume}",
+        "events": "Eventos",
+        "eventsUnit": "",
+        "emptyTitle": "Este año observaste\ndesde la barrera 👀",
+        "emptyFooter": "Aún sin operaciones — quizá el próximo año sea tu jugada 🎯"
+    },
+    "categories": {
         "kicker": "FAVORITE MARKET · Más operado",
-        "title": "Este año, el mercado que más operaste fue",
-        "trades": "Operaciones",
-        "tradesUnit": "",
-        "share": "Del total anual",
-        "favoriteSub": "Submercado favorito",
-        "kind": "mercado de predicción",
-        "chipGta": "🎮 GTA VI {pct}%",
-        "chipEsports": "🏆 Esports {pct}%",
-        "chipNews": "🗳️ Actualidad {pct}%",
-        "chipHoliday": "🎄 Festivos {pct}%",
-        "chipOther": "Otros {pct}%"
+        "title": "Este año, la categoría en la que más operaste fue",
+        "kind": "predicciones",
+        "share": "de tu volumen de trading",
+        "rest": "También en tu lista"
     },
     "winRate": {
         "kicker": "BEST MONTH · Acierto",
         "title": "Tu mes más caliente",
         "predictRate": "Acierto en predicciones",
         "footer": "Ese mes acertaste mejor que la ruta de Santa 🎅",
-        "chartLabel": "Acierto por mes. El mejor: {month}."
+        "chartLabel": "Acierto por mes. El mejor: {month}.",
+        "bestTrade": "Mejor operación: {profit} en \"{market}\" ({outcome})"
     },
     "loss": {
         "kicker": "OOPS · Huevo de Pascua",
@@ -67,28 +83,32 @@
         "hide": "🙈 Ocultar",
         "joke": "Tranquilo — Santa dice que el calcetín lo compensa. El año que viene leerás mejor el tablero 🧦",
         "jokeSign": "— un reno de paso",
-        "marketLabel": "📍 Mercado · \"Fecha de lanzamiento de GTA VI\" · marzo"
+        "marketLabel": "📍 Mercado · \"{market}\" · {outcome}"
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "Un deseo de Navidad para <to>@{username}</to> 🎄",
-        "p1": "Este año escribiste {posts} posts, sobre todo de noche en {peakMonth}; operaste con cuidado en {market}, y {bestMonth} fue tu racha más caliente.",
-        "p2": "Hasta la pérdida que te hizo taparte la cara era un regalo con papel feo — al abrirlo, sigue siendo crecimiento.",
-        "p3": "Que esta Navidad te rodee de cariño y buenas noticias; el año nuevo, sigue encontrando gente interesante e historias por las que apostar en Firefly."
+        "title": "Un deseo de Navidad para <to>{username}</to> 🎄"
     },
     "pass": {
-        "title": "<b>@{friend}</b>\nte puso un gorro de Santa 🎅",
-        "count": "Este gorro se ha pasado <b>{count}</b> veces",
-        "tip": "Pasa el gorro 🎁",
-        "sendHat": "🎅 Enviar gorro",
-        "shareCard": "🖼️ Crear tarjeta",
-        "sheetTitle": "Pasa el gorro 🎁",
-        "sheetSub": "Elige a un amigo para el gorro",
-        "send": "Enviar 🎅",
-        "cancel": "Cancelar",
+        "title": "<b>{username}</b>\nya lleva gorro de Santa 🎅",
+        "tip": "Comparte tu 2026 🎁",
+        "shareCard": "🖼️ Guardar imagen",
+        "mentionShare": "🎄 Compartir con un amigo",
+        "friendsTitle": "@ un amigo para compartir",
+        "friendsSearch": "Busca por nombre o @usuario",
+        "friendsLoading": "Cargando a quién sigues…",
+        "friendsEmpty": "No se encontró a nadie",
+        "friendsNone": "Aún no sigues a nadie",
+        "friendsFailed": "No se pudo cargar a quién sigues",
+        "friendsRetry": "Reintentar",
+        "friendsPostWithout": "📣 Publicar sin @",
+        "shareTo": "🎄 Compartir con @{handle}",
+        "post": "📣 Publicar",
+        "composeText": "¡Feliz Navidad @{handle}! 🎄 Ya salió mi Firefly 2026 Wrapped, ¡mira el tuyo en Firefly!",
+        "composeTextPlain": "🎄 Ya salió mi Firefly 2026 Wrapped, ¡mira el tuyo en Firefly!",
         "shareTitle": "Vista previa",
         "shareEdition": "Edición Navidad",
-        "shareHeadline": "{year} de @{username}",
+        "shareHeadline": "{year} de {username}",
         "shareHatLine": "con gorro de Santa 🎅",
         "statPosts": "Posts del año",
         "statLikes": "Más likes",
@@ -96,13 +116,9 @@
         "statMarketValue": "Predicción {name}",
         "statWin": "Mejor mes de acierto",
         "statWinValue": "{month} {pct}%",
-        "shareFooter": "Gorro de @{friend}",
-        "save": "Guardar imagen",
-        "close": "Cerrar"
-    },
-    "mock": {
-        "dateLabel": "14 ago",
-        "postText": "Brisa de verano, charlando en Firefly hasta el alba. Otro día leyendo el tablero y surfeando el feed 🌊",
-        "favoriteSub": "Puntuación Metacritic"
+        "shareFooter": "Mira tu 2026 en Firefly · firefly.social",
+        "save": "🖼️ Guardar imagen",
+        "close": "Cerrar",
+        "cancel": "Cancelar"
     }
 }

@@ -272,6 +272,20 @@ body:before {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+.brand .brand-avatar {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 800;
+    overflow: hidden;
+}
 .demo-pill {
     background: #ffe23d;
     color: #120a2a;
@@ -294,8 +308,7 @@ body:before {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
 }
-.pager button,
-.pageno {
+.pager button {
     background: var(--ink);
     color: #fff;
     border-radius: 999px;
@@ -319,11 +332,6 @@ body:before {
     content: '';
     position: absolute;
     inset: -6px 0;
-}
-.pageno {
-    padding: 7px 10px;
-    font-family: var(--num);
-    letter-spacing: 0.1em;
 }
 .phone button:focus-visible {
     outline: 3px solid #fff;
@@ -456,9 +464,6 @@ body:before {
 .active .gauge-arc {
     animation: trace 1.2s 0.3s backwards cubic-bezier(0.25, 1, 0.5, 1);
 }
-.active .chip {
-    animation: pop 0.45s calc(0.6s + var(--i) * 80ms) backwards cubic-bezier(0.2, 1.4, 0.4, 1);
-}
 .count-up {
     display: inline-grid;
 }
@@ -566,6 +571,9 @@ body:before {
     color: #fff;
     border-color: #fff;
     box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.9);
+}
+.btn-ghost:active {
+    box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* ============ 1 COVER ============ */
@@ -1044,25 +1052,82 @@ body:before {
     font-size: 14px;
     font-weight: 800;
 }
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
-    position: relative;
-    z-index: 3;
+
+/* ============ 4b CATEGORIES ============ */
+.s4c .bg {
+    background: var(--electric);
 }
-.chip {
-    border: 2.5px solid var(--ink);
-    background: #fff;
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 6px 12px;
+.s4c .bg:before {
+    content: '';
+    position: absolute;
+    right: -120px;
+    bottom: -60px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+}
+.s4c .bg:after {
+    content: '';
+    position: absolute;
+    left: -70px;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    background: var(--pink);
+    transform: rotate(18deg);
+    border-radius: 36px;
+}
+.s4c h2 {
+    font-size: 28px;
+    margin-top: 8px;
+    font-weight: 900;
+}
+.category-share {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--yellow);
+}
+.category-share .n {
+    flex: none;
+    white-space: nowrap;
+    font-family: var(--num);
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow: 5px 5px 0 var(--ink);
+}
+.category-share .t {
+    min-width: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    text-shadow: 2px 2px 0 var(--ink);
+}
+.category-rest {
+    margin-top: 22px;
+    padding: 12px 24px;
+}
+.category-rest:before,
+.category-rest:after {
+    background: var(--electric);
+}
+.category-rest-title {
     font-size: 13px;
     font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+    padding-top: 4px;
 }
-.chip.on {
-    background: var(--yellow);
+.category-rest .t-row {
+    padding: 7px 0;
+    font-size: 15px;
+}
+.category-rest .t-row .v {
+    font-size: 20px;
 }
 
 /* ============ 5 WIN RATE ============ */
@@ -1122,6 +1187,24 @@ body:before {
     font-size: 56px;
     line-height: 1.1;
     letter-spacing: -0.04em;
+}
+/* Shorter phones: a smaller gauge and chart keep the best-trade line above the pager. */
+@media (max-height: 820px) {
+    .gauge-wrap {
+        width: 240px;
+        height: 240px;
+        margin-top: 10px;
+    }
+    .gauge-center .m {
+        font-size: 18px;
+    }
+    .gauge-center .p {
+        font-size: 46px;
+    }
+    .months {
+        height: 80px;
+        margin-top: 14px;
+    }
 }
 .months {
     display: grid;
@@ -1404,6 +1487,11 @@ body:before {
     box-shadow: 0 0 0 5px var(--ink);
     overflow: hidden;
 }
+.avatar-big img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .avatar-stage .hat {
     position: absolute;
     width: 150px;
@@ -1412,22 +1500,6 @@ body:before {
     transform: rotate(20deg);
     overflow: visible;
     transform-origin: 50% 100%;
-}
-.count-pill {
-    margin-top: 18px;
-    position: relative;
-    z-index: 3;
-    background: #fff;
-    color: var(--ink);
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-    padding: 7px 16px;
-    font-weight: 800;
-    font-size: 14px;
-    box-shadow: 3px 3px 0 var(--ink);
-}
-.count-pill b {
-    color: #cf1a2e;
 }
 .pass-actions {
     margin-top: auto;
@@ -1510,11 +1582,31 @@ body:before {
     margin-top: 4px;
     font-weight: 600;
 }
+/* friend picker */
+.friend-search {
+    width: 100%;
+    margin-top: 12px;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    background: #fff;
+}
 .friends {
-    margin-top: 14px;
+    margin-top: 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    max-height: min(46vh, 360px);
+    overflow-y: auto;
+}
+.friends-note {
+    padding: 18px 4px;
+    text-align: center;
+    font-weight: 700;
+    color: #5d5676;
 }
 .friend {
     width: 100%;
@@ -1526,29 +1618,50 @@ body:before {
     border-radius: 16px;
     padding: 8px 12px;
     cursor: pointer;
+    font: inherit;
     font-weight: 800;
-    position: relative;
-}
-.friend.sel {
-    background: #fff4b8;
+    color: var(--ink);
+    background: #fff;
 }
 .friend .avatar {
     width: 40px;
     height: 40px;
     font-size: 16px;
+    border-width: 2.5px;
+    background: var(--yellow);
+    overflow: hidden;
 }
-.friend .check {
+.friend .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.friend-name {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.friend-name,
+.friend-name small {
+    text-overflow: ellipsis;
+}
+.friend-name small {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5d5676;
+    overflow: hidden;
+}
+.friend-platform {
     margin-left: auto;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 2.5px solid var(--ink);
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-}
-.friend.sel .check {
-    background: var(--green);
+    flex: none;
+    font-size: 11px;
+    font-weight: 800;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 2px 8px;
+    background: var(--yellow);
 }
 .share-row {
     display: flex;
@@ -1561,6 +1674,12 @@ body:before {
     padding: 11px 8px;
     border-width: 2.5px;
     box-shadow: 3px 3px 0 var(--ink);
+}
+/* Buttons on a 3px shadow press 2px into a 1px one (.btn:active is for the 4px shadow). */
+.share-row .btn:active,
+.loss-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
 }
 .demo-note-sm {
     margin-top: 12px;
@@ -1629,6 +1748,26 @@ body:before {
     gap: 8px;
     margin-top: 12px;
 }
+.sc-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+.sc-footer {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.9;
+}
+.sc-qr {
+    flex-shrink: 0;
+    padding: 5px;
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    background: #fff;
+    line-height: 0;
+}
 .sc-cell {
     background: rgba(255, 255, 255, 0.95);
     color: var(--ink);
@@ -1646,6 +1785,11 @@ body:before {
     font-size: 24px;
     line-height: 1.1;
     margin-top: 2px;
+}
+.sc-cell .v.text {
+    font-family: var(--sans);
+    font-weight: 900;
+    font-size: 18px;
 }
 .toast {
     position: absolute;
@@ -1778,9 +1922,6 @@ body:before {
         height: 84px;
         margin-top: 14px;
     }
-    .chips {
-        margin-top: 12px;
-    }
 }
 
 @media (max-width: 860px) {
@@ -1798,4 +1939,88 @@ body:before {
         left: max(0px, calc(50% - 240px));
         right: max(0px, calc(50% - 240px));
     }
+}
+
+/* ============ API wiring ============ */
+.cover-action {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 3;
+}
+.cover-action .tap-tip {
+    margin-top: 0;
+}
+.avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.post-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* cover while the review loads: only the light string and the status */
+.cover-loading {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.cover-loading .tap-tip {
+    margin-top: 0;
+}
+/* cover tree, bottom left */
+.cover-tree {
+    position: absolute;
+    left: -16px;
+    bottom: calc(100% - 12px);
+    width: 64px;
+    transform: rotate(-6deg);
+    overflow: visible;
+    pointer-events: none;
+}
+/* Short screens have no room above the wish box: the tree would sit on the title. */
+@media (max-height: 700px) {
+    .cover-tree {
+        display: none;
+    }
+}
+.cover-tree .tree-ornament {
+    animation: blink 1.6s ease-in-out infinite;
+}
+.cover-tree .tree-ornament:nth-of-type(2n) {
+    animation-delay: 0.5s;
+}
+.cover-tree .tree-ornament:nth-of-type(3n) {
+    animation-delay: 1s;
+}
+
+/* loader: the bulbs light up one by one (useLitBulbs), then blink together while waiting */
+.lights.progress .b {
+    animation: none;
+    transition:
+        opacity 0.3s,
+        filter 0.3s;
+}
+.lights.progress .b.off {
+    opacity: 0.45;
+    filter: grayscale(1) brightness(0.35);
+}
+.lights.progress .b.on {
+    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+}
+/* All on: the whole string blinks together until the review is in. */
+.lights.progress.all .b {
+    animation: blink 0.9s ease-in-out infinite;
 }
