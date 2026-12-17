@@ -4,7 +4,7 @@ import { BackBar } from '@dimensiondev/campaign/components/BackBar';
 import { useTranslations } from 'next-intl';
 import { memo, type PointerEvent, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 
-import { campaignEvents, useAccountProfile, useLogin } from '#/app/wrapped-2026/campaign.js';
+import { campaignEvents, useAccountProfile, useLogin, useLoginState } from '#/app/wrapped-2026/campaign.js';
 import { BrandMark } from '#/app/wrapped-2026/components/BrandMark.js';
 import {
     SlideBlessing,
@@ -20,12 +20,14 @@ import {
 import { WrappedDataContext } from '#/app/wrapped-2026/components/WrappedDataContext.js';
 import { composeWithFriend } from '#/app/wrapped-2026/helpers/composeWithFriend.js';
 import { saveShareCard, shareCardDataUrl } from '#/app/wrapped-2026/helpers/saveShareCard.js';
+import { yearReviewShareUrl } from '#/app/wrapped-2026/helpers/yearReviewShare.js';
 import { useImageReady } from '#/app/wrapped-2026/hooks/useImageReady.js';
 import { useLitBulbs } from '#/app/wrapped-2026/hooks/useLitBulbs.js';
+import { useOwnFireflyUid } from '#/app/wrapped-2026/hooks/useOwnFireflyUid.js';
 import { useReveal } from '#/app/wrapped-2026/hooks/useReveal.js';
 import { useYearReview } from '#/app/wrapped-2026/hooks/useYearReview.js';
 import type { Friend } from '#/app/wrapped-2026/services/friends.js';
-import type { YearReviewResult } from '#/app/wrapped-2026/services/yearReview.js';
+import type { YearReviewResult, YearReviewStep } from '#/app/wrapped-2026/services/yearReview.js';
 
 /** Message key of each slide's name, read out when the slide changes. */
 const SLIDE_TITLES = {
@@ -65,16 +67,29 @@ function getSlides(review: YearReviewResult | null): SlideId[] {
 /** Taps on these never turn the page. */
 const INTERACTIVE_SELECTOR = 'button, .sheet, .modal-mask, .campaign-back-bar';
 
+/** Cover copy for the job step the poll last returned. */
+function loadingKey(step: YearReviewStep | null) {
+    if (step === 'queued') return 'cover.queued';
+    if (step === 'social') return 'cover.social';
+    if (step === 'prediction') return 'cover.prediction';
+    if (step === 'greeting') return 'cover.greeting';
+    return 'cover.loading';
+}
+
 export const CampaignPage = memo(function CampaignPage() {
     const t = useTranslations();
+    const loginState = useLoginState();
+    const token = loginState.data;
     const yearReview = useYearReview();
+    const ownUidQuery = useOwnFireflyUid(token);
+    const ownUid = ownUidQuery.data ?? null;
     const accountProfile = useAccountProfile();
     const account = accountProfile.data;
     const avatarUrl = account?.avatar.url || null;
     const avatarReady = useImageReady(avatarUrl);
     const [{ loading: loggingIn }, login] = useLogin();
-    // Held back until the account and its avatar are in too, and every bulb is lit, so the deck appears at once.
-    const dataReady = !!yearReview.result && !accountProfile.isLoading && avatarReady;
+    // Held back until the account, its avatar and the display UID are in, and every bulb is lit, so the deck appears at once.
+    const dataReady = !!yearReview.result && !accountProfile.isLoading && avatarReady && !ownUidQuery.isLoading;
     const litBulbs = useLitBulbs(yearReview.signedIn !== false && !yearReview.failed);
     const revealed = useReveal(dataReady, litBulbs.allLit);
     const review = revealed ? yearReview.result : null;
@@ -84,6 +99,7 @@ export const CampaignPage = memo(function CampaignPage() {
     const index = Math.min(rawIndex, slideCount - 1);
     const slideId = slides[index];
     const username = account?.nickname ?? null;
+    const shareUrl = yearReviewShareUrl(ownUid);
     const data = useMemo(
         () => (review ? { review, profile: { username: username ?? 'Firefly', avatarUrl } } : null),
         [review, username, avatarUrl],
@@ -197,7 +213,7 @@ export const CampaignPage = memo(function CampaignPage() {
     const handleShareToFriend = async (card: HTMLElement) => {
         if (!shareTo) return;
         const friend = shareTo === 'post' ? null : shareTo;
-        const text = friend ? t('pass.composeText', { handle: friend.handle }) : t('pass.composeTextPlain');
+        const text = `${friend ? t('pass.composeText', { handle: friend.handle }) : t('pass.composeTextPlain')}\n${shareUrl}`;
         const image = await shareCardDataUrl(card).catch(() => null);
         const opened = await composeWithFriend(friend, text, image).catch(() => null);
         if (opened) {
@@ -236,8 +252,8 @@ export const CampaignPage = memo(function CampaignPage() {
                 </button>
             </>
         ) : review ? null : (
-            <div className="tap-tip" role="status">
-                {t('cover.loading')}
+            <div className="cover-status" role="status">
+                <div className="tap-tip">{t(loadingKey(yearReview.step))}</div>
             </div>
         );
 
@@ -320,6 +336,7 @@ export const CampaignPage = memo(function CampaignPage() {
                                 }}
                                 onCloseSheet={closeSheet}
                                 onMentionShare={() => setSheet('friends')}
+                                shareUrl={shareUrl}
                                 shareTo={shareTo}
                                 onPickFriend={(picked) => {
                                     setShareTo(picked);
