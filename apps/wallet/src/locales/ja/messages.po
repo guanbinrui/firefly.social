@@ -921,6 +921,9 @@ msgstr "JSON"
 msgid "shares"
 msgstr "口"
 
+msgid "View activities"
+msgstr "アクティビティを表示"
+
 msgid "Upload failed"
 msgstr "アップロードに失敗しました"
 
@@ -2621,6 +2624,9 @@ msgstr "BTC 先物の建玉"
 msgid "Full screen"
 msgstr "全画面表示"
 
+msgid "Transaction status unconfirmed. Check your activities before trying again."
+msgstr "トランザクションの状態を確認できませんでした。再試行する前にアクティビティをご確認ください。"
+
 msgid "Tags"
 msgstr "タグ"
 
@@ -2710,6 +2716,9 @@ msgstr "投稿は削除されました"
 
 msgid "The order is no longer available."
 msgstr "注文は利用できなくなりました。"
+
+msgid "Your transfer may have already been sent. Check your activities before trying again."
+msgstr "送金はすでに送信されている可能性があります。再試行する前にアクティビティをご確認ください。"
 
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "米国現物 BTC・ETH ETF の資金フロー"
@@ -3294,6 +3303,9 @@ msgstr "良い回答"
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC ロング/ショート比率（12時間）"
+
+msgid "Transaction unconfirmed"
+msgstr "トランザクション未確認"
 
 msgid "Approve service fee"
 msgstr "サービス手数料を承認"

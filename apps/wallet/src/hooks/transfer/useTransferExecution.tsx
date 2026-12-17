@@ -2,7 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useRef, useState } from 'react';
 
-import { FundsNotArrivedError } from '#/constants/error.js';
+import { FundsNotArrivedError, TransactionStatusUncertainError } from '#/constants/error.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import {
     getTransferAccountDescriptor,
@@ -100,6 +100,10 @@ export function useTransferExecution(context: TransferExecutionContext) {
                                 toastId: TOAST_ID,
                             });
                             navigate({ to: SUCCESS_PATH });
+                            return;
+                        }
+                        if (TransactionStatusUncertainError.is(outcome.error)) {
+                            closeSnackbar(TOAST_ID);
                             return;
                         }
                         enqueueSuccessMessage(<Trans>Your funds are safe in your Firefly Token account.</Trans>, {

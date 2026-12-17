@@ -925,6 +925,9 @@ msgstr "JSON"
 msgid "shares"
 msgstr "shares"
 
+msgid "View activities"
+msgstr "View activities"
+
 msgid "Upload failed"
 msgstr "Upload failed"
 
@@ -2635,6 +2638,9 @@ msgstr "BTC Futures Open Interest"
 msgid "Full screen"
 msgstr "Full screen"
 
+msgid "Transaction status unconfirmed. Check your activities before trying again."
+msgstr "Transaction status unconfirmed. Check your activities before trying again."
+
 msgid "Tags"
 msgstr "Tags"
 
@@ -2725,6 +2731,9 @@ msgstr "Post has been deleted"
 
 msgid "The order is no longer available."
 msgstr "The order is no longer available."
+
+msgid "Your transfer may have already been sent. Check your activities before trying again."
+msgstr "Your transfer may have already been sent. Check your activities before trying again."
 
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "US Spot BTC and ETH ETF Flows"
@@ -3309,6 +3318,9 @@ msgstr "Good response"
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC Long/Short Ratio (12h)"
+
+msgid "Transaction unconfirmed"
+msgstr "Transaction unconfirmed"
 
 msgid "Approve service fee"
 msgstr "Approve service fee"

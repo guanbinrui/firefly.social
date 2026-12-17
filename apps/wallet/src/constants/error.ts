@@ -1,4 +1,5 @@
 export const FIREFLY_API_ERROR_CODES = {
+    InvalidParameter: 1001,
     PinCodeRequired: 2653,
 };
 
@@ -54,6 +55,23 @@ export class FundsNotArrivedError extends Error {
 
     static is(error: unknown): error is FundsNotArrivedError {
         return error instanceof FundsNotArrivedError;
+    }
+}
+
+/**
+ * Raised when a submitted transaction leaves the browser and its outcome cannot be proven
+ * (e.g. network drop, timeout, or an accepted response with no hash). Callers must not fall
+ * back to a second transaction or treat the transfer as definitively failed.
+ */
+export class TransactionStatusUncertainError extends Error {
+    override readonly name = 'TransactionStatusUncertainError';
+
+    constructor(message = 'Transaction status could not be confirmed', options?: ErrorOptions) {
+        super(message, options);
+    }
+
+    static is(error: unknown): error is TransactionStatusUncertainError {
+        return error instanceof TransactionStatusUncertainError;
     }
 }
 
