@@ -1,6 +1,6 @@
 {
     "framework": null,
-    "installCommand": "pnpm install --filter @dimensiondev/firefly-dm... --config.trust-lockfile=true",
+    "installCommand": "cd ../.. && pnpm install --filter @dimensiondev/firefly-dm... --config.trust-lockfile=true",
     "buildCommand": "./.vercel-config/setup.sh",
     "outputDirectory": "dist",
     "rewrites": [

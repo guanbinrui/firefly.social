@@ -1,5 +1,5 @@
 {
     "framework": "nextjs",
-    "installCommand": "pnpm install --filter @dimensiondev/firefly-campaigns... --config.trust-lockfile=true",
+    "installCommand": "cd ../.. && pnpm install --filter @dimensiondev/firefly-campaigns... --config.trust-lockfile=true",
     "buildCommand": "./.vercel-config/setup.sh"
 }
