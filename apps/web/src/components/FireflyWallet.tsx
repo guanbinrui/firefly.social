@@ -1,6 +1,6 @@
 'use client';
 
-import { NetworkType, PageRoute, STATUS } from '@dimensiondev/enums';
+import { NetworkType, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
@@ -34,10 +34,8 @@ import type { Address } from 'viem';
 
 import { FireflyWalletOpening } from '#/components/FireflyWalletOpening.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { writePerpsLayoutPreferences } from '#/components/Perps/perpsLayoutPreferences.js';
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
 import { usePathname } from '#/esm/navigation.js';
-import { takeOrderPanelOpenedByTerminal } from '#/helpers/perpsOrderPanel.js';
 import {
     markWalletOpenedByPredictionDetail,
     takeWalletOpenedByPredictionDetail,
@@ -88,7 +86,6 @@ const BRIDGE_REQUEST_TIMEOUT_MS = 4_000;
 export function FireflyWallet() {
     const isLogin = useIsLoginFirefly();
     const isOpen = useGlobalState.use.fireflyWalletIsOpen();
-    const isPerpsOrderFormOpen = useGlobalState.use.perpsOrderFormIsOpen();
     const { isCreatedPrivyWallet, isResolving: isResolvingPrivyWallet } = useIsCreatedPrivyWallet();
     const pathname = usePathname();
     useResumePendingPrediction(pathname);
@@ -137,9 +134,6 @@ export function FireflyWallet() {
         // In production the wallet frame is cross-origin, so reassigning src reloads without
         // throwing a SecurityError on contentWindow.location.reload().
         if (iframe) iframe.src = FIREFLY_WALLET_IFRAME_SRC;
-        // The reloaded wallet starts on its home page, and a document that is torn down cannot
-        // report that it left the order form.
-        useGlobalState.getState().updatePerpsOrderFormIsOpen(false);
         hasWalletErrorRef.current = false;
         lastReloadAtRef.current = Date.now();
     }, []);
@@ -216,21 +210,16 @@ export function FireflyWallet() {
         }
     }, [isWalletDisabledPath, isOpen, updateFireflyWalletIsOpen]);
 
-    // The perps terminal and prediction detail pages auto-open the drawer on wide screens;
-    // those auto-opened drawers close when leaving the page.
-    const isPerpsPath = pathname.startsWith(PageRoute.Perpetuals);
+    // Prediction detail pages auto-open the drawer on wide screens; that auto-opened drawer closes
+    // when leaving the page.
     const isPredictionDetailPath = isPredictionEventDetailPath(pathname);
     // Signing out removes the wallet frame without a word from it.
     useEffect(() => {
         if (!isLogin) {
             markWalletOpenedByPredictionDetail(false);
-            useGlobalState.getState().updatePerpsOrderFormIsOpen(false);
             updateFireflyWalletIsOpen(false);
         }
     }, [isLogin, updateFireflyWalletIsOpen]);
-    useUpdateEffect(() => {
-        if (!isPerpsPath && takeOrderPanelOpenedByTerminal()) updateFireflyWalletIsOpen(false);
-    }, [isPerpsPath, updateFireflyWalletIsOpen]);
     useUpdateEffect(() => {
         if (!isPredictionDetailPath && takeWalletOpenedByPredictionDetail()) updateFireflyWalletIsOpen(false);
     }, [isPredictionDetailPath, updateFireflyWalletIsOpen]);
@@ -376,11 +365,9 @@ export function FireflyWallet() {
 
     const handleMinimizeDesktop = useCallback(() => {
         shouldFocusDockOnMinimizeRef.current = true;
-        // On the perps terminal this is the trader closing the order panel.
-        if (isPerpsPath) writePerpsLayoutPreferences({ orderPanelClosed: true });
         markWalletOpenedByPredictionDetail(false);
         useDockStore.getState().minimize('wallet');
-    }, [isPerpsPath]);
+    }, []);
 
     const handleFocusWallet = useCallback(() => {
         useDockStore.getState().focusPanel('wallet');
@@ -438,7 +425,6 @@ export function FireflyWallet() {
                 // The perps terminal reserves a column only while the wallet pane is attached.
                 data-wallet-dock={isOpen ? 'open' : 'closed'}
                 data-wallet-attached={isOpen && isAttached ? '' : undefined}
-                data-perps-order-form={isPerpsOrderFormOpen ? '' : undefined}
                 className={cn(
                     'pointer-events-none fixed inset-x-0 bottom-0 h-0',
                     isOpen ? 'z-50' : isClosing ? 'z-[39]' : 'z-30',

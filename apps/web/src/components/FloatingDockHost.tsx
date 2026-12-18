@@ -1,13 +1,11 @@
 'use client';
 
-import { PageRoute } from '@dimensiondev/enums';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useSelectedLayoutSegments } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useRef } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { FloatingDock } from '#/components/FloatingDock.js';
-import { writePerpsLayoutPreferences } from '#/components/Perps/perpsLayoutPreferences.js';
 import { openChatMiniWindow } from '#/controllers/openChatMiniWindow.js';
 import { usePathname } from '#/esm/navigation.js';
 import { FLOATING_WINDOW_MEDIA_QUERY } from '#/helpers/canHostFloatingWindow.js';
@@ -91,15 +89,12 @@ export const FloatingDockHost = memo(function FloatingDockHost() {
     const handleToggleWallet = useCallback(() => {
         const dock = useDockStore.getState();
         if (dock.panels.wallet === 'expanded') {
-            if (pathname.startsWith(PageRoute.Perpetuals)) {
-                writePerpsLayoutPreferences({ orderPanelClosed: true });
-            }
             markWalletOpenedByPredictionDetail(false);
             dock.minimize('wallet');
             return;
         }
         void handleOpenContextualWallet();
-    }, [handleOpenContextualWallet, pathname]);
+    }, [handleOpenContextualWallet]);
 
     const handleToggleChat = useCallback(() => {
         const dock = useDockStore.getState();
