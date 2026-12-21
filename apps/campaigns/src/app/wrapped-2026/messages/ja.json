@@ -96,7 +96,7 @@
     "pass": {
         "title": "<b>{username}</b>\nがサンタ帽をかぶりました 🎅",
         "tip": "あなたの2026をシェアしよう 🎁",
-        "shareCard": "🖼️ シェア画像を保存",
+        "shareCard": "🖼️ 画像をシェア",
         "mentionShare": "🎄 友達に@してシェア",
         "friendsTitle": "友達を@してシェア",
         "friendsSearch": "名前または@ハンドルで検索",
@@ -108,6 +108,7 @@
         "friendsPostWithout": "📣 そのまま投稿",
         "shareTo": "🎄 @{handle} にシェア",
         "post": "📣 投稿する",
+        "postImage": "📣 画像を投稿",
         "composeText": "メリークリスマス @{handle} 🎄 私のFirefly 2026年まとめができたよ。あなたのもFireflyで見てみて！",
         "composeTextPlain": "🎄 私のFirefly 2026年まとめができたよ。あなたのもFireflyで見てみて！",
         "shareTitle": "シェア画像プレビュー",

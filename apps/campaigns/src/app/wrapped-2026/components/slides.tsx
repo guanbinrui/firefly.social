@@ -1,5 +1,7 @@
 'use client';
 
+import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
+import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import QRCode from 'react-qr-code';
@@ -643,6 +645,7 @@ export const SlidePass = memo(function SlidePass({
     const [topCategory] = review.categories.top;
     const winRate = review.win_rate;
     const shareCardRef = useRef<HTMLDivElement>(null);
+    const isMobile = nativeBridgeProvider.supported || getMobileDevice() !== 'unknown';
 
     return (
         <section className={slideClass('s8', active, prev)} aria-label={t('pass.tip')}>
@@ -764,31 +767,49 @@ export const SlidePass = memo(function SlidePass({
                     </div>
                 </div>
                 <div className="share-row">
-                    {/* Posting gets only the post button; saving is the "Save share image" path. */}
                     {shareTo ? (
-                        <button
-                            className="btn btn-yellow"
-                            type="button"
-                            onClick={() => {
-                                if (shareCardRef.current) onShareToFriend(shareCardRef.current);
-                            }}
-                        >
-                            {shareTo === 'post' ? t('pass.post') : t('pass.shareTo', { handle: shareTo.handle })}
-                        </button>
+                        <>
+                            <button
+                                className="btn btn-yellow"
+                                type="button"
+                                onClick={() => {
+                                    if (shareCardRef.current) onShareToFriend(shareCardRef.current);
+                                }}
+                            >
+                                {shareTo === 'post' ? t('pass.post') : t('pass.shareTo', { handle: shareTo.handle })}
+                            </button>
+                            <button className="btn btn-white" type="button" onClick={onCloseSheet}>
+                                {t('pass.cancel')}
+                            </button>
+                        </>
                     ) : (
-                        <button
-                            className="btn btn-yellow"
-                            type="button"
-                            onClick={() => {
-                                if (shareCardRef.current) onSaveShare(shareCardRef.current);
-                            }}
-                        >
-                            {t('pass.save')}
-                        </button>
+                        <>
+                            <button
+                                className="btn btn-yellow"
+                                type="button"
+                                onClick={() => {
+                                    if (shareCardRef.current) onShareToFriend(shareCardRef.current);
+                                }}
+                            >
+                                {t('pass.postImage')}
+                            </button>
+                            {isMobile ? (
+                                <button className="btn btn-white" type="button" onClick={onCloseSheet}>
+                                    {t('pass.close')}
+                                </button>
+                            ) : (
+                                <button
+                                    className="btn btn-white"
+                                    type="button"
+                                    onClick={() => {
+                                        if (shareCardRef.current) onSaveShare(shareCardRef.current);
+                                    }}
+                                >
+                                    {t('pass.save')}
+                                </button>
+                            )}
+                        </>
                     )}
-                    <button className="btn btn-white" type="button" onClick={onCloseSheet}>
-                        {shareTo ? t('pass.cancel') : t('pass.close')}
-                    </button>
                 </div>
             </Sheet>
 

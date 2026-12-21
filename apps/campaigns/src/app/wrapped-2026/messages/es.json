@@ -96,7 +96,7 @@
     "pass": {
         "title": "<b>{username}</b>\nya lleva gorro de Santa 🎅",
         "tip": "Comparte tu 2026 🎁",
-        "shareCard": "🖼️ Guardar imagen",
+        "shareCard": "🖼️ Compartir imagen",
         "mentionShare": "🎄 Compartir con un amigo",
         "friendsTitle": "@ un amigo para compartir",
         "friendsSearch": "Busca por nombre o @usuario",
@@ -108,6 +108,7 @@
         "friendsPostWithout": "📣 Publicar sin @",
         "shareTo": "🎄 Compartir con @{handle}",
         "post": "📣 Publicar",
+        "postImage": "📣 Publicar imagen",
         "composeText": "¡Feliz Navidad @{handle}! 🎄 Ya salió mi Firefly 2026 Wrapped, ¡mira el tuyo en Firefly!",
         "composeTextPlain": "🎄 Ya salió mi Firefly 2026 Wrapped, ¡mira el tuyo en Firefly!",
         "shareTitle": "Vista previa",

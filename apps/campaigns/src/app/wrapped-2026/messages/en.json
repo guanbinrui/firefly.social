@@ -96,7 +96,7 @@
     "pass": {
         "title": "<b>{username}</b>\ngot a Santa hat 🎅",
         "tip": "Share your 2026 🎁",
-        "shareCard": "🖼️ Save share image",
+        "shareCard": "🖼️ Share image",
         "mentionShare": "🎄 Share with a friend",
         "friendsTitle": "@ a friend to share with",
         "friendsSearch": "Search by name or @handle",
@@ -108,6 +108,7 @@
         "friendsPostWithout": "📣 Post without @",
         "shareTo": "🎄 Share with @{handle}",
         "post": "📣 Post it",
+        "postImage": "📣 Post image",
         "composeText": "Merry Christmas @{handle} 🎄 My Firefly 2026 Wrapped is here, go see yours on Firefly!",
         "composeTextPlain": "🎄 My Firefly 2026 Wrapped is here, go see yours on Firefly!",
         "shareTitle": "Share card preview",

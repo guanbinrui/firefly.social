@@ -96,7 +96,7 @@
     "pass": {
         "title": "<b>{username}</b>\n戴上了圣诞帽 🎅",
         "tip": "把你的 2026 分享出去 🎁",
-        "shareCard": "🖼️ 保存分享图",
+        "shareCard": "🖼️ 分享图片",
         "mentionShare": "🎄 @好友 分享",
         "friendsTitle": "@ 一位好友一起分享",
         "friendsSearch": "搜索名字或 @handle",
@@ -108,6 +108,7 @@
         "friendsPostWithout": "📣 直接发帖",
         "shareTo": "🎄 分享给 @{handle}",
         "post": "📣 发帖分享",
+        "postImage": "📣 发布图片",
         "composeText": "圣诞快乐 @{handle} 🎄 我的 Firefly 2026 年度总结出炉啦，快来 Firefly 看看你的吧！",
         "composeTextPlain": "🎄 我的 Firefly 2026 年度总结出炉啦，快来 Firefly 看看你的吧！",
         "shareTitle": "分享图预览",

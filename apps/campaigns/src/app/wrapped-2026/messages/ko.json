@@ -96,7 +96,7 @@
     "pass": {
         "title": "<b>{username}</b>\n산타 모자를 썼어요 🎅",
         "tip": "나의 2026을 공유해 보세요 🎁",
-        "shareCard": "🖼️ 공유 이미지 저장",
+        "shareCard": "🖼️ 이미지 공유",
         "mentionShare": "🎄 친구를 태그해 공유",
         "friendsTitle": "친구를 @해서 공유하기",
         "friendsSearch": "이름 또는 @핸들로 검색",
@@ -108,6 +108,7 @@
         "friendsPostWithout": "📣 그냥 게시",
         "shareTo": "🎄 @{handle}에게 공유",
         "post": "📣 게시하기",
+        "postImage": "📣 이미지 게시",
         "composeText": "메리 크리스마스 @{handle} 🎄 나의 Firefly 2026 연말 결산이 나왔어요. Firefly에서 너의 것도 확인해 봐!",
         "composeTextPlain": "🎄 나의 Firefly 2026 연말 결산이 나왔어요. Firefly에서 너의 것도 확인해 봐!",
         "shareTitle": "공유 카드 미리보기",

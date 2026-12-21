@@ -211,8 +211,7 @@ export const CampaignPage = memo(function CampaignPage() {
     };
 
     const handleShareToFriend = async (card: HTMLElement) => {
-        if (!shareTo) return;
-        const friend = shareTo === 'post' ? null : shareTo;
+        const friend = shareTo && shareTo !== 'post' ? shareTo : null;
         const text = `${friend ? t('pass.composeText', { handle: friend.handle }) : t('pass.composeTextPlain')}\n${shareUrl}`;
         const image = await shareCardDataUrl(card).catch(() => null);
         const opened = await composeWithFriend(friend, text, image).catch(() => null);
