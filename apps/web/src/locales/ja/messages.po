@@ -860,6 +860,9 @@ msgstr "アクティビティ"
 msgid "Could not update your skills. Try again."
 msgstr "スキルを更新できませんでした。もう一度お試しください。"
 
+msgid "Seasonal"
+msgstr "季節限定"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} のプロフィールが作成されました。"
@@ -3608,6 +3611,9 @@ msgstr "オーナーは残高を変更できません"
 msgid "Search predictions"
 msgstr "予測を検索"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "ホリデーシーズンに合わせて、Firefly を冬の装いに。"
+
 msgid "Post Restriction"
 msgstr "投稿制限"
 
@@ -3681,6 +3687,9 @@ msgstr "資金調達率 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "流動性が不足しています。"
+
+msgid "Christmas skin"
+msgstr "クリスマスデザイン"
 
 msgid "Presentation"
 msgstr "プレゼンテーション"
@@ -9482,6 +9491,9 @@ msgstr "グループ"
 
 msgid "Would you like to restore it?"
 msgstr "復元しますか？"
+
+msgid "Festive touches that come and go with the holidays."
+msgstr "ホリデーシーズンだけの、ちょっとした季節の彩り。"
 
 msgid "Smart"
 msgstr "スマート"

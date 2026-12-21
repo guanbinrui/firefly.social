@@ -4,6 +4,8 @@ import type { ThemeMode } from '@dimensiondev/enums';
 import { CurrencyType, Locale } from '@dimensiondev/enums';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { SettingRow } from '@dimensiondev/ui/SettingRow';
+import { Switch } from '@dimensiondev/ui/Switch';
 import { ThemeOptionCard, type ThemeOptionVariant } from '@dimensiondev/ui/ThemeOptionCard';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
@@ -16,6 +18,7 @@ import { useLocale } from '#/hooks/useLocale.js';
 import { supportedLocales } from '#/i18n/core.js';
 import { logger } from '#/libs/Logger.js';
 import { type DisplayCurrencyPreference, useDisplayCurrencyStore } from '#/store/useDisplayCurrencyStore.js';
+import { useFestiveSkinStore } from '#/store/useFestiveSkinStore.js';
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
 function GroupHeader({ title, description }: { title: ReactNode; description: ReactNode }) {
@@ -24,6 +27,31 @@ function GroupHeader({ title, description }: { title: ReactNode; description: Re
             <h2 className="text-base font-bold leading-5 text-main">{title}</h2>
             <p className="text-medium leading-[18px] text-second">{description}</p>
         </div>
+    );
+}
+
+function SeasonalSettings() {
+    const preference = useFestiveSkinStore.use.preference();
+    const setPreference = useFestiveSkinStore.use.setPreference();
+    const skinOn = preference !== 'off';
+
+    return (
+        <section className="flex flex-col gap-4">
+            <GroupHeader
+                title={<Trans>Seasonal</Trans>}
+                description={<Trans>Festive touches that come and go with the holidays.</Trans>}
+            />
+            <div className="flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line">
+                <SettingRow
+                    className="px-4 py-3"
+                    title={<Trans>Christmas skin</Trans>}
+                    description={<Trans>A winter look for Firefly over the holidays.</Trans>}
+                    control={
+                        <Switch checked={skinOn} onChange={(checked) => setPreference(checked ? 'auto' : 'off')} />
+                    }
+                />
+            </div>
+        </section>
     );
 }
 
@@ -68,6 +96,8 @@ export default function General() {
                         ))}
                     </div>
                 </section>
+
+                <SeasonalSettings />
 
                 <section className="flex flex-col gap-4">
                     <GroupHeader

@@ -11,6 +11,7 @@ import { AppShell } from '#/components/AppShell.js';
 import { ChatMiniPanelHost } from '#/components/ChatMiniPanelHost.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { FestiveRoot } from '#/components/Festive/FestiveRoot.js';
 import { FloatingDockHost } from '#/components/FloatingDockHost.js';
 import { GroupChatMiniPanelHost } from '#/components/GroupChatMiniPanelHost.js';
 import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
@@ -86,6 +87,10 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                         <DirectMessagePanelHost />
                         <ChatMiniPanelHost />
                         <AppWalletService />
+                        {/* The Christmas skin's layers; renders nothing while the skin is off. */}
+                        <SilentErrorBoundary>
+                            <FestiveRoot />
+                        </SilentErrorBoundary>
                     </HomeSessionCoordinator>
                 </Providers>
             </RouteProgressBar>

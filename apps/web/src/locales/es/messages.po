@@ -866,6 +866,9 @@ msgstr "Actividades"
 msgid "Could not update your skills. Try again."
 msgstr "No se pudieron actualizar tus habilidades. Inténtalo de nuevo."
 
+msgid "Seasonal"
+msgstr "De temporada"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "Perfil de {0} creado."
@@ -3624,6 +3627,9 @@ msgstr "El propietario no puede cambiar el saldo"
 msgid "Search predictions"
 msgstr "Sugerencias de búsqueda"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "Un aspecto invernal para Firefly durante las fiestas."
+
 msgid "Post Restriction"
 msgstr "Restricción de publicación"
 
@@ -3698,6 +3704,9 @@ msgstr "Financiación (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "Liquidez insuficiente."
+
+msgid "Christmas skin"
+msgstr "Aspecto navideño"
 
 msgid "Presentation"
 msgstr "Presentación"
@@ -9528,6 +9537,9 @@ msgstr "Grupos"
 
 msgid "Would you like to restore it?"
 msgstr "¿Desea restaurarlo?"
+
+msgid "Festive touches that come and go with the holidays."
+msgstr "Detalles festivos que llegan y se van con las fiestas."
 
 msgid "Smart"
 msgstr "Inteligente"

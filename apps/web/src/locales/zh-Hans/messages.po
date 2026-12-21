@@ -860,6 +860,9 @@ msgstr "活动"
 msgid "Could not update your skills. Try again."
 msgstr "无法更新你的技能，请重试。"
 
+msgid "Seasonal"
+msgstr "节日限定"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "已创建 {0} 个人账号。"
@@ -3608,6 +3611,9 @@ msgstr "所有者不能更改余额"
 msgid "Search predictions"
 msgstr "搜索预测"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "为 Firefly 换上节日期间的冬日新装。"
+
 msgid "Post Restriction"
 msgstr "发帖限制"
 
@@ -3681,6 +3687,9 @@ msgstr "资金费率 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "流动性不足。"
+
+msgid "Christmas skin"
+msgstr "圣诞装扮"
 
 msgid "Presentation"
 msgstr "演示文稿"
@@ -9482,6 +9491,9 @@ msgstr "小组赛"
 
 msgid "Would you like to restore it?"
 msgstr "是否恢复？"
+
+msgid "Festive touches that come and go with the holidays."
+msgstr "节日限定的小装点，假期过后自动收起。"
 
 msgid "Smart"
 msgstr "智能"

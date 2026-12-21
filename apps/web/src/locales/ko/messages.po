@@ -860,6 +860,9 @@ msgstr "활동"
 msgid "Could not update your skills. Try again."
 msgstr "스킬을 업데이트하지 못했습니다. 다시 시도하세요."
 
+msgid "Seasonal"
+msgstr "시즌 한정"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} 프로필이 생성되었습니다."
@@ -3608,6 +3611,9 @@ msgstr "소유자가 잔액을 변경할 수 없음"
 msgid "Search predictions"
 msgstr "예측 검색"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "연말연시를 맞아 Firefly에 겨울 옷을 입혀 보세요."
+
 msgid "Post Restriction"
 msgstr "게시 제한"
 
@@ -3681,6 +3687,9 @@ msgstr "펀딩 비율 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "유동성이 부족합니다."
+
+msgid "Christmas skin"
+msgstr "크리스마스 스킨"
 
 msgid "Presentation"
 msgstr "프레젠테이션"
@@ -9482,6 +9491,9 @@ msgstr "그룹"
 
 msgid "Would you like to restore it?"
 msgstr "복원하시겠습니까?"
+
+msgid "Festive touches that come and go with the holidays."
+msgstr "연휴 기간에만 만날 수 있는 작은 축제 분위기."
 
 msgid "Smart"
 msgstr "스마트"
