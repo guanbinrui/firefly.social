@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 
 import { isCampaignDockEntryHidden } from '#/helpers/isCampaignDockEntryHidden.js';
-import { isWalletOnDemandPath } from '#/helpers/walletDockPaths.js';
+import { isWalletFabOnlyPath, isWalletOnDemandPath } from '#/helpers/walletDockPaths.js';
 
 vi.mock('#/constants/campaignDock.js', () => ({
     CAMPAIGN_DOCK_ENTRIES: { '/event/with-wallet': { wallet: true }, '/event/with-ai': { ai: true } },
@@ -23,8 +23,9 @@ describe('isCampaignDockEntryHidden', () => {
         expect(isCampaignDockEntryHidden('/event/with-ai', 'ai')).toBe(false);
     });
 
-    test('exposes the wallet slot when a campaign turns it on', () => {
+    test('shows the wallet a campaign turned on as a button', () => {
         expect(isWalletOnDemandPath('/event/with-wallet')).toBe(false);
+        expect(isWalletFabOnlyPath('/event/with-wallet')).toBe(true);
     });
 
     test.each(['/', '/events', '/posts'])('leaves %s alone', (path) => {
