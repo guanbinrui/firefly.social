@@ -45,8 +45,17 @@ interface KooUser {
     legacy?: { name?: string; screen_name?: string; profile_image_url_https?: string };
 }
 
+interface KooItemContent {
+    user_results?: { result?: KooUser };
+}
+
 interface KooEntry {
-    content?: { entryType?: string; itemContent?: { user_results?: { result?: KooUser } } };
+    content?: {
+        entryType?: string;
+        __typename?: string;
+        itemContent?: KooItemContent;
+        content?: KooItemContent;
+    };
 }
 
 interface KooEnvelope {
@@ -78,8 +87,10 @@ async function fetchTwitterFollowings(userId: string, cursor?: string, signal?: 
     ]);
     const friends = compactFriends(
         entries.map((entry) => {
-            if (entry.content?.entryType === 'TimelineTimelineModule') return null;
-            const user = entry.content?.itemContent?.user_results?.result;
+            const entryType = entry.content?.entryType ?? entry.content?.__typename;
+            if (entryType === 'TimelineTimelineModule') return null;
+            const itemContent = entry.content?.itemContent ?? entry.content?.content;
+            const user = itemContent?.user_results?.result;
             if (!user?.rest_id || user.__typename === 'UserUnavailable') return null;
             const handle = user.core?.screen_name ?? user.legacy?.screen_name ?? '';
             return {
