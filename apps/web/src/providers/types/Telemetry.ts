@@ -538,6 +538,9 @@ export enum EventId {
 
     // profile polymarket clicks
     PROFILE_WALLET_POLYMARKET_PROFILE_CLICK = 'profile_wallet_polymarket_profile_click',
+
+    // real-user performance
+    WEB_VITALS = 'web_vitals',
 }
 
 interface Event {
@@ -3305,6 +3308,23 @@ export interface Events extends Record<EventId, Event> {
         parameters: {
             duration_ms: number;
             requirement: 'allowed' | 'needs-funding' | 'auto-switch' | 'needs-confirmation';
+        };
+    };
+    [EventId.WEB_VITALS]: {
+        type: EventType.Access;
+        parameters: {
+            /** `LCP`, `CLS`, `INP`, `FCP` or `TTFB`. */
+            metric_name: string;
+            /** Unique per metric per page load; samples that share it are updates of one measurement. */
+            metric_id: string;
+            /** Current value: milliseconds, or the unitless score for CLS. */
+            metric_value: number;
+            metric_delta: number;
+            metric_rating: 'good' | 'needs-improvement' | 'poor';
+            navigation_type: string;
+            /** Route pattern such as `/profile/[source]/[id]`, not the concrete URL. */
+            page_route: string;
+            value: number;
         };
     };
 }

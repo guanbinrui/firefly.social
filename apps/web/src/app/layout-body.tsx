@@ -20,6 +20,7 @@ import { Providers } from '#/components/Providers.js';
 import { RouteProgressBar } from '#/components/RouteProgressBar.js';
 import { SessionUnauthorizedBoundaryTrigger } from '#/components/SessionUnauthorizedBoundaryTrigger.js';
 import { SkipToContent } from '#/components/SkipToContent.js';
+import { WebVitalsReporter } from '#/components/WebVitalsReporter.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { settings } from '#/settings/index.js';
 
@@ -67,6 +68,7 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
             >
                 <Providers locale={locale}>
                     <PageVisibilityHandler />
+                    <WebVitalsReporter />
                     <SkipToContent />
                     <HomeSessionCoordinator>
                         <div className="relative z-10">
