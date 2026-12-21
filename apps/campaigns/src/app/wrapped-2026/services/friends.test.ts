@@ -141,6 +141,83 @@ describe('wrapped-2026 friends service (logged-in providers)', () => {
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    test('web: parses KooSocial mobile timeline entries that nest users under content.content', async () => {
+        setProfileState('twitter-state', { profileId: '101' }, 'Twitter:token');
+
+        requestFireflyApi.mockResolvedValue({
+            error: false,
+            cursor: { bottom: '0|2134860519104839675' },
+            result: {
+                timeline: {
+                    instructions: [
+                        { __typename: 'TimelineClearCache' },
+                        {
+                            __typename: 'TimelineAddEntries',
+                            entries: [
+                                {
+                                    content: {
+                                        __typename: 'TimelineTimelineItem',
+                                        content: {
+                                            __typename: 'TimelineUser',
+                                            user_results: {
+                                                rest_id: '1310002309099851776',
+                                                result: {
+                                                    __typename: 'User',
+                                                    rest_id: '1310002309099851776',
+                                                    avatar: {
+                                                        image_url: 'https://pbs.twimg.com/profile_images/test.jpg',
+                                                    },
+                                                    core: {
+                                                        name: '茶先生',
+                                                        screen_name: 'liaoping2020',
+                                                    },
+                                                    legacy: { profile_interstitial_type: '' },
+                                                },
+                                            },
+                                        },
+                                    },
+                                },
+                                {
+                                    content: {
+                                        __typename: 'TimelineTimelineModule',
+                                        content: {
+                                            user_results: {
+                                                result: {
+                                                    rest_id: 'suggested',
+                                                    core: { name: 'Suggested', screen_name: 'suggested' },
+                                                },
+                                            },
+                                        },
+                                    },
+                                },
+                                {
+                                    content: {
+                                        __typename: 'TimelineTimelineCursor',
+                                        cursor_type: 'Bottom',
+                                        value: '0|2134860519104839675',
+                                    },
+                                },
+                            ],
+                        },
+                    ],
+                },
+            },
+        });
+
+        const page = await fetchFriendsPage(null);
+
+        expect(page.friends).toEqual([
+            {
+                platform: 'twitter',
+                id: '1310002309099851776',
+                handle: 'liaoping2020',
+                name: '茶先生',
+                avatar: 'https://pbs.twimg.com/profile_images/test.jpg',
+            },
+        ]);
+        expect(page.next?.cursors.twitter).toBe('0|2134860519104839675');
+    });
+
     test('web: fetches only Lens followings when only Lens is logged in', async () => {
         setProfileState('lens-state', { profileId: '0xlens', handle: 'alice' }, 'Lens:token');
 
